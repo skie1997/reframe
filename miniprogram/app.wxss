@@ -1,0 +1,4 @@
+@import "./typography.wxss";
+page{background:#f3f0e9;color:#181715;font-family:system-ui,-apple-system,sans-serif;font-size:28rpx}button{font-size:28rpx}button:after{border:none}image{display:block}view,text{box-sizing:border-box}.app-root{--bg:#f3f0e9;--surface:#faf8f3;--ink:#181715;--secondary:#6e6961;--muted:#8b857c;--line:rgba(24,23,21,.17);--soft:#e8e3da;--button:#151515;--on-button:#fff;background:var(--bg);color:var(--ink);min-height:100vh}.theme-dark{--bg:#000;--surface:#080808;--ink:#f5f5f5;--secondary:#aaa9a4;--muted:#8b8a85;--line:rgba(255,255,255,.22);--soft:#191919;--button:#f5f5f5;--on-button:#111}.primary{background:var(--button);color:var(--on-button);border-radius:60rpx}.muted{color:var(--muted)}.purple{color:var(--ink)}
+
+.ui-icon{display:block;width:40rpx;height:40rpx;flex-shrink:0}

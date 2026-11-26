@@ -1,0 +1,12 @@
+# Local tools and credentials
+.DS_Store
+.openai/
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+miniprogram/project.private.config.json
+*.pem
+*.key

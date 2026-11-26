@@ -1,0 +1,101 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail"
+  ],
+  "window": {
+    "navigationBarTitleText": "复映 REFRAME",
+    "navigationBarBackgroundColor": "#f3f0e9",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f3f0e9"
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "subPackages": [
+    {
+      "name": "images-00",
+      "root": "imagepacks/p00",
+      "pages": []
+    },
+    {
+      "name": "images-01",
+      "root": "imagepacks/p01",
+      "pages": []
+    },
+    {
+      "name": "images-02",
+      "root": "imagepacks/p02",
+      "pages": []
+    },
+    {
+      "name": "images-03",
+      "root": "imagepacks/p03",
+      "pages": []
+    },
+    {
+      "name": "images-04",
+      "root": "imagepacks/p04",
+      "pages": []
+    },
+    {
+      "name": "images-05",
+      "root": "imagepacks/p05",
+      "pages": []
+    },
+    {
+      "name": "images-06",
+      "root": "imagepacks/p06",
+      "pages": []
+    },
+    {
+      "name": "images-07",
+      "root": "imagepacks/p07",
+      "pages": []
+    },
+    {
+      "name": "images-08",
+      "root": "imagepacks/p08",
+      "pages": []
+    },
+    {
+      "name": "images-09",
+      "root": "imagepacks/p09",
+      "pages": []
+    },
+    {
+      "name": "images-10",
+      "root": "imagepacks/p10",
+      "pages": []
+    },
+    {
+      "name": "images-11",
+      "root": "imagepacks/p11",
+      "pages": []
+    },
+    {
+      "name": "images-12",
+      "root": "imagepacks/p12",
+      "pages": []
+    },
+    {
+      "name": "images-13",
+      "root": "imagepacks/p13",
+      "pages": []
+    },
+    {
+      "name": "images-14",
+      "root": "imagepacks/p14",
+      "pages": []
+    },
+    {
+      "name": "images-15",
+      "root": "imagepacks/p15",
+      "pages": []
+    },
+    {
+      "name": "images-16",
+      "root": "imagepacks/p16",
+      "pages": []
+    }
+  ]
+}
