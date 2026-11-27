@@ -5,6 +5,17 @@ const path = require('node:path');
 const catalog = require('../dist/catalog.js');
 const data = require('../dist/prompts.json');
 
+function jpegDimensions(bytes) {
+  for (let offset = 2; offset + 9 < bytes.length;) {
+    const marker = bytes.readUInt16BE(offset);
+    if (marker === 0xffc0 || marker === 0xffc2) return [bytes.readUInt16BE(offset + 7), bytes.readUInt16BE(offset + 5)];
+    const length = bytes.readUInt16BE(offset + 2);
+    if (length < 2) break;
+    offset += 2 + length;
+  }
+  return null;
+}
+
 test('published IDs stay stable while all reference-only records are removed', () => {
   assert.equal(data.length, 604);
   assert.equal(new Set(data.map(p => p.id)).size, data.length);
@@ -159,15 +170,7 @@ test('offline images use uploadable formats rather than simulator-only WebP file
     const bytes = fs.readFileSync(path.join(nativeRoot, item.nativeImage));
     assert.equal(bytes.readUInt16BE(0), 0xffd8, item.nativeImage);
     assert.equal(bytes.readUInt16BE(bytes.length - 2), 0xffd9, item.nativeImage);
-    let dimensions;
-    for (let offset = 2; offset + 9 < bytes.length;) {
-      const marker = bytes.readUInt16BE(offset);
-      if (marker === 0xffc0 || marker === 0xffc2) {
-        dimensions = [bytes.readUInt16BE(offset + 5), bytes.readUInt16BE(offset + 7)];
-        break;
-      }
-      offset += 2 + bytes.readUInt16BE(offset + 2);
-    }
+    const dimensions = jpegDimensions(bytes);
     assert.ok(dimensions && Math.max(...dimensions) >= 480, `Preview too small: ${item.nativeImage}`);
   }
   for (const page of ['index', 'detail']) {
@@ -293,4 +296,24 @@ test('denied album access preserves copied text and clipboard failure never save
   global.wx.setClipboardData = options => options.fail(new Error('clipboard denied'));
   await assert.rejects(transfer.copyWithReference(item), /clipboard denied/);
   assert.equal(albumCalls, 1);
+});
+
+test('Web preview assets cover large cases and bound decoding without removing originals', () => {
+  const root = path.join(__dirname, '../dist');
+  const manifest = require('../dist/assets/previews/manifest.json');
+  const large = data.filter(item => Math.max(item.imageWidth, item.imageHeight) > 960);
+  assert.deepEqual(Object.keys(manifest.cases).sort(), large.map(item => item.id).sort());
+  for (const item of large) {
+    assert.ok(fs.existsSync(path.join(root, item.image)), `Original missing: ${item.id}`);
+    const bytes = fs.readFileSync(path.join(root, 'assets/previews', item.id + '.jpg'));
+    assert.equal(bytes.readUInt16BE(0), 0xffd8);
+    const dimensions = jpegDimensions(bytes);
+    assert.ok(dimensions && Math.max(...dimensions) <= 960 && Math.max(...dimensions) >= 480, item.id);
+  }
+  assert.equal(Object.keys(manifest.decorations).length, 6);
+  for (const [asset, info] of Object.entries(manifest.decorations)) {
+    assert.ok(fs.existsSync(path.join(root, info.source)));
+    const dimensions = jpegDimensions(fs.readFileSync(path.join(root, asset)));
+    assert.ok(dimensions && Math.max(...dimensions) <= 360, asset);
+  }
 });

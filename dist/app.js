@@ -24,6 +24,14 @@
   let opener = null;
   let ready = false;
   let toastTimer;
+  const pageSize = 24;
+  const pageFromURL = () => {
+    const value = Number(new URLSearchParams(location.search).get('page'));
+    return Number.isSafeInteger(value) && value > 0 ? value : 1;
+  };
+  let currentPage = pageFromURL();
+  let pageCount = 1;
+  let totalResults = 0;
   const collectionHome = document.createComment('collection-home');
   elements.collection.before(collectionHome);
   let drawerOpener = null;
@@ -31,6 +39,7 @@
   let drawerRun = 0;
   let drawerMotions = [];
   let browsePlaceholder = null;
+  let drawerScrollY = 0;
   function setDrawerPhase(phase) {
     drawerPhase = phase;
     elements.drawer.dataset.phase = phase;
@@ -44,15 +53,22 @@
   }
   function animateDrawer(opening, fromButton, fromPanel) {
     stopDrawerMotion();
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || typeof elements.panel.animate !== 'function') return Promise.resolve();
     const base = elements.browse.getBoundingClientRect();
     const destination = opening ? base : browsePlaceholder.getBoundingClientRect();
     const timing = { delay: opening ? 160 : 0, duration: opening ? 460 : 300, easing: opening ? 'cubic-bezier(.22,1,.36,1)' : 'cubic-bezier(.4,0,.7,1)', fill: 'both' };
-    drawerMotions = [
-      elements.panel.animate([{ transform: fromPanel }, { transform: opening ? 'translateY(0)' : 'translateY(100%)' }], timing),
-      elements.browse.animate([{ transform: rectTransform(fromButton, base) }, { transform: rectTransform(destination, base) }], timing)
-    ];
-    return Promise.all(drawerMotions.map(motion => motion.finished.catch(() => {})));
+    try {
+      drawerMotions.push(elements.panel.animate([{ transform: fromPanel }, { transform: opening ? 'translateY(0)' : 'translateY(100%)' }], timing));
+      drawerMotions.push(elements.browse.animate([{ transform: rectTransform(fromButton, base) }, { transform: rectTransform(destination, base) }], timing));
+    } catch {
+      stopDrawerMotion();
+      return Promise.resolve();
+    }
+    let timer;
+    return Promise.race([
+      Promise.all(drawerMotions.map(motion => Promise.resolve(motion.finished).catch(() => {}))),
+      new Promise(resolve => { timer = setTimeout(resolve, timing.delay + timing.duration + 180); })
+    ]).finally(() => clearTimeout(timer));
   }
   function restoreBrowseButton() {
     if (browsePlaceholder) { browsePlaceholder.replaceWith(elements.browse); browsePlaceholder = null; }
@@ -68,6 +84,7 @@
     if (drawerPhase !== 'closed') return;
     const run = ++drawerRun;
     const start = elements.browse.getBoundingClientRect();
+    drawerScrollY = window.scrollY;
     drawerOpener = document.activeElement;
     browsePlaceholder = document.createElement('span');
     browsePlaceholder.className = 'landing-browse icon-button browse-placeholder';
@@ -81,12 +98,16 @@
     elements.browse.removeAttribute('aria-haspopup');
     $('#drawerContent').append(elements.collection);
     setDrawerPhase('opening');
-    elements.drawer.showModal();
+    document.body.style.setProperty('--drawer-scroll-top', `${-drawerScrollY}px`);
     document.body.classList.add('drawer-open');
+    elements.drawer.showModal();
     layoutMasonry();
     elements.browse.classList.add('is-close');
     await animateDrawer(true, start, 'translateY(100%)');
-    if (run === drawerRun && elements.drawer.open) setDrawerPhase('open');
+    if (run === drawerRun && elements.drawer.open) {
+      stopDrawerMotion();
+      setDrawerPhase('open');
+    }
   }
   async function closeDrawer() {
     if (!elements.drawer.open || drawerPhase === 'closing') return;
@@ -108,6 +129,8 @@
     collectionHome.after(elements.collection);
     scheduleMasonry();
     document.body.classList.remove('drawer-open');
+    document.body.style.removeProperty('--drawer-scroll-top');
+    window.scrollTo(0, drawerScrollY);
     setDrawerPhase('closed');
     drawerOpener?.focus({ preventScroll: true });
   });
@@ -119,7 +142,7 @@
   let landingCompact = Boolean(state.query || state.view === 'favorites' || state.category !== 'all');
   function writeURL(push = false) {
     const url = new URL(location.href);
-    const values = { q: state.query, category: state.category === 'all' ? '' : state.category, view: state.view === 'all' ? '' : state.view, sort: state.sort === 'recommended' ? '' : state.sort };
+    const values = { q: state.query, category: state.category === 'all' ? '' : state.category, view: state.view === 'all' ? '' : state.view, sort: state.sort === 'recommended' ? '' : state.sort, page: currentPage > 1 ? currentPage : '' };
     Object.entries(values).forEach(([key, value]) => value ? url.searchParams.set(key, value) : url.searchParams.delete(key));
     if (url.href !== location.href) history[push ? 'pushState' : 'replaceState'](null, '', url);
   }
@@ -158,19 +181,25 @@
   function renderCards() {
     masonryObserver.disconnect();
     const items = catalog.selectPrompts(prompts, state, favorites);
+    totalResults = items.length;
+    pageCount = Math.max(1, Math.ceil(totalResults / pageSize));
+    currentPage = Math.min(currentPage, pageCount);
+    const visibleItems = items.slice((currentPage - 1) * pageSize, currentPage * pageSize);
     const gridStyle = getComputedStyle(elements.cards);
     const width = parseFloat(gridStyle.gridTemplateColumns) || 300;
     const gap = parseFloat(gridStyle.getPropertyValue('--masonry-gap')) || 24;
-    elements.cards.innerHTML = items.map(item => {
+    elements.cards.innerHTML = visibleItems.map(item => {
       const id = escapeHTML(item.id);
       const title = escapeHTML(item.title);
       const saved = favorites.has(item.id);
+      const preview = item.nativeImage && Math.max(item.imageWidth, item.imageHeight) > 960
+        ? `assets/previews/${encodeURIComponent(item.id)}.jpg` : item.image;
       const imageHeight = width * (item.imageHeight / item.imageWidth || 1.25);
       const lines = Math.ceil(item.title.length / Math.max(1, Math.floor(width / 18)));
       const initialSpan = Math.ceil((imageHeight + lines * 30 + 65 + gap) / 4);
       return `<article style="grid-row-end:span ${initialSpan}" class="card" data-prompt-id="${id}" data-effect-status="${escapeHTML(item.effectStatus)}">
         <a class="card-link" href="#prompt/${encodeURIComponent(item.id)}" aria-labelledby="title-${id}">
-          <figure><img src="${escapeHTML(item.image)}" alt="" loading="lazy" decoding="async" ${item.imageWidth && item.imageHeight ? `width="${Number(item.imageWidth)}" height="${Number(item.imageHeight)}"` : ''}><figcaption>${escapeHTML(catalog.imageState(item).label)}</figcaption></figure>
+          <figure><img src="${escapeHTML(preview)}" alt="" loading="lazy" decoding="async" ${item.imageWidth && item.imageHeight ? `width="${Number(item.imageWidth)}" height="${Number(item.imageHeight)}"` : ''}><figcaption>${escapeHTML(catalog.imageState(item).label)}</figcaption></figure>
           <h2 id="title-${id}">${title}</h2>
         </a>
         <div class="card-actions">
@@ -185,6 +214,11 @@
     $('#emptyTitle').textContent = state.view === 'favorites' && !state.query && state.category === 'all' ? '暂无收藏' : '暂无结果';
     $('#resultStatus').textContent = `${state.view === 'favorites' ? '收藏' : '找到'} ${items.length} 条指令`;
     elements.cards.setAttribute('aria-busy', 'false');
+    $('#pagination').hidden = pageCount < 2;
+    $('#pageNumber').textContent = `${currentPage} / ${pageCount}`;
+    $('[data-action="previous-page"]').disabled = currentPage === 1;
+    $('[data-action="next-page"]').disabled = currentPage === pageCount;
+    writeURL();
   }
   function render() {
     closeSort();
@@ -207,9 +241,20 @@
     updateDetailSave();
   }
   function setState(patch, push = false) {
+    if (Object.entries(patch).some(([key, value]) => state[key] !== value)) currentPage = 1;
     state = catalog.normalizeState({ ...state, ...patch });
     writeURL(push);
     render();
+  }
+  function changePage(delta) {
+    const next = Math.max(1, Math.min(pageCount, currentPage + delta));
+    if (next === currentPage) return;
+    currentPage = next;
+    writeURL(true);
+    renderCards();
+    if (elements.drawer.open) $('#drawerContent').scrollTo(0, 0);
+    else elements.collection.scrollIntoView({ block: 'start' });
+    elements.collection.focus({ preventScroll: true });
   }
   function toggleFavorite(id) {
     if (!prompts.some(item => item.id === id)) return;
@@ -290,6 +335,7 @@
   function syncRoute() {
     if (!ready) return;
     state = stateFromURL();
+    currentPage = pageFromURL();
     render();
     const match = location.hash.match(/^#prompt\/(.+)$/);
     if (match) {
@@ -328,6 +374,8 @@
     'clear-search'() { setState({ query: '' }); elements.search.focus(); },
     reset() { setState({ query: '', category: 'all' }); elements.search.focus(); },
     browse() { openDrawer(); },
+    'previous-page'() { changePage(-1); },
+    'next-page'() { changePage(1); },
     random() {
       const pets = prompts.filter(item => item.category === '萌宠世界');
       if (pets.length) openPrompt(pets[Math.floor(Math.random() * pets.length)].id);
@@ -464,6 +512,7 @@
       form.reset();
       elements.submit.close();
       landingCompact = true;
+      currentPage = 1;
       setState({ view: 'all', category: 'all', query: '', sort: 'newest' });
       notify('已保存到本机');
       openPrompt(item.id);
@@ -485,7 +534,7 @@
   });
   // Read-only inspection surface; UI actions use the same records and pure selector.
   window.reframe = Object.freeze({
-    getState: () => ({ ...state, selectedId: selected?.id || null, drawerOpen: elements.drawer.open, drawerPhase, ready }),
+    getState: () => ({ ...state, selectedId: selected?.id || null, drawerOpen: elements.drawer.open, drawerPhase, page: currentPage, pageCount, totalResults, pageSize, ready }),
     listPrompts: () => JSON.parse(JSON.stringify(catalog.selectPrompts(prompts, state, favorites))),
     getPrompt: id => { const item = prompts.find(value => value.id === id); return item ? JSON.parse(JSON.stringify(item)) : null; }
   });

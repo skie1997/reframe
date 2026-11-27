@@ -22,7 +22,7 @@ await page.evaluate(() => {
 await page.waitForFunction(() => window.reframe.getState().drawerPhase === 'open');
 check(await page.evaluate(() => {
   const button = document.querySelector('#browseToggle'), box = button.getBoundingClientRect();
-  const drawer = document.querySelector('#browseDrawer').getBoundingClientRect();
+  const drawer = document.querySelector('.drawer-panel').getBoundingClientRect();
   return button === window.originalBrowseControl && document.querySelectorAll('[data-action="close-drawer"]').length === 1
     && box.bottom < drawer.top && box.top >= 0 && Math.abs(box.left + box.width / 2 - drawer.left - drawer.width / 2) < 1;
 }), 'the same button becomes the single centered close control above the drawer');

@@ -1,0 +1,1782 @@
+{
+  "cases": {
+    "collected-20261125-001": {
+      "width": 960,
+      "height": 960,
+      "bytes": 227456
+    },
+    "collected-20261125-002": {
+      "width": 540,
+      "height": 960,
+      "bytes": 74911
+    },
+    "collected-20261125-003": {
+      "width": 720,
+      "height": 960,
+      "bytes": 117015
+    },
+    "collected-20261125-004": {
+      "width": 477,
+      "height": 960,
+      "bytes": 55013
+    },
+    "collected-20261125-005": {
+      "width": 720,
+      "height": 960,
+      "bytes": 83736
+    },
+    "collected-20261125-006": {
+      "width": 720,
+      "height": 960,
+      "bytes": 120725
+    },
+    "collected-20261125-007": {
+      "width": 720,
+      "height": 960,
+      "bytes": 147005
+    },
+    "collected-20261126-001": {
+      "width": 640,
+      "height": 960,
+      "bytes": 55992
+    },
+    "collected-20261126-006": {
+      "width": 854,
+      "height": 960,
+      "bytes": 180869
+    },
+    "collected-20261126-011": {
+      "width": 720,
+      "height": 960,
+      "bytes": 228544
+    },
+    "collected-20261126-016": {
+      "width": 720,
+      "height": 960,
+      "bytes": 190293
+    },
+    "collected-20261126-021": {
+      "width": 960,
+      "height": 540,
+      "bytes": 110524
+    },
+    "collected-20261125-008": {
+      "width": 960,
+      "height": 960,
+      "bytes": 147341
+    },
+    "collected-20261126-002": {
+      "width": 640,
+      "height": 960,
+      "bytes": 72166
+    },
+    "collected-20261126-007": {
+      "width": 720,
+      "height": 960,
+      "bytes": 159635
+    },
+    "collected-20261126-012": {
+      "width": 720,
+      "height": 960,
+      "bytes": 260891
+    },
+    "collected-20261126-017": {
+      "width": 960,
+      "height": 720,
+      "bytes": 132223
+    },
+    "collected-20261126-022": {
+      "width": 720,
+      "height": 960,
+      "bytes": 84322
+    },
+    "collected-20261125-009": {
+      "width": 720,
+      "height": 960,
+      "bytes": 130072
+    },
+    "collected-20261126-003": {
+      "width": 720,
+      "height": 960,
+      "bytes": 101934
+    },
+    "collected-20261126-008": {
+      "width": 720,
+      "height": 960,
+      "bytes": 130574
+    },
+    "collected-20261126-013": {
+      "width": 720,
+      "height": 960,
+      "bytes": 209898
+    },
+    "collected-20261126-018": {
+      "width": 960,
+      "height": 960,
+      "bytes": 141189
+    },
+    "collected-20261126-023": {
+      "width": 960,
+      "height": 717,
+      "bytes": 133197
+    },
+    "collected-20261125-010": {
+      "width": 720,
+      "height": 960,
+      "bytes": 142341
+    },
+    "collected-20261126-004": {
+      "width": 588,
+      "height": 960,
+      "bytes": 98797
+    },
+    "collected-20261126-009": {
+      "width": 720,
+      "height": 960,
+      "bytes": 76950
+    },
+    "collected-20261126-014": {
+      "width": 720,
+      "height": 960,
+      "bytes": 140287
+    },
+    "collected-20261126-019": {
+      "width": 720,
+      "height": 960,
+      "bytes": 232245
+    },
+    "collected-20261125-011": {
+      "width": 540,
+      "height": 960,
+      "bytes": 44775
+    },
+    "collected-20261126-005": {
+      "width": 761,
+      "height": 960,
+      "bytes": 117334
+    },
+    "collected-20261126-010": {
+      "width": 639,
+      "height": 960,
+      "bytes": 115623
+    },
+    "collected-20261126-015": {
+      "width": 720,
+      "height": 960,
+      "bytes": 217672
+    },
+    "collected-20261126-020": {
+      "width": 721,
+      "height": 960,
+      "bytes": 140241
+    },
+    "collected-20261126-025": {
+      "width": 720,
+      "height": 960,
+      "bytes": 106302
+    },
+    "collected-20261125-012": {
+      "width": 719,
+      "height": 960,
+      "bytes": 121709
+    },
+    "expanded-20261126-portrait-001": {
+      "width": 960,
+      "height": 960,
+      "bytes": 80985
+    },
+    "expanded-20261126-art-001": {
+      "width": 720,
+      "height": 960,
+      "bytes": 95231
+    },
+    "collected-20261125-013": {
+      "width": 720,
+      "height": 960,
+      "bytes": 154503
+    },
+    "expanded-20261126-portrait-002": {
+      "width": 540,
+      "height": 960,
+      "bytes": 93207
+    },
+    "expanded-20261126-art-002": {
+      "width": 720,
+      "height": 960,
+      "bytes": 192972
+    },
+    "collected-20261125-014": {
+      "width": 720,
+      "height": 960,
+      "bytes": 140702
+    },
+    "expanded-20261126-portrait-003": {
+      "width": 960,
+      "height": 960,
+      "bytes": 102351
+    },
+    "expanded-20261126-art-003": {
+      "width": 540,
+      "height": 960,
+      "bytes": 154242
+    },
+    "collected-20261125-015": {
+      "width": 960,
+      "height": 960,
+      "bytes": 85165
+    },
+    "expanded-20261126-portrait-004": {
+      "width": 960,
+      "height": 960,
+      "bytes": 82272
+    },
+    "expanded-20261126-travel-004": {
+      "width": 960,
+      "height": 384,
+      "bytes": 42455
+    },
+    "expanded-20261126-art-004": {
+      "width": 960,
+      "height": 960,
+      "bytes": 147125
+    },
+    "collected-20261125-016": {
+      "width": 720,
+      "height": 960,
+      "bytes": 122964
+    },
+    "expanded-20261126-portrait-005": {
+      "width": 736,
+      "height": 960,
+      "bytes": 152221
+    },
+    "expanded-20261126-travel-005": {
+      "width": 960,
+      "height": 480,
+      "bytes": 107958
+    },
+    "expanded-20261126-art-005": {
+      "width": 960,
+      "height": 960,
+      "bytes": 111552
+    },
+    "collected-20261125-017": {
+      "width": 960,
+      "height": 882,
+      "bytes": 113305
+    },
+    "expanded-20261126-portrait-006": {
+      "width": 640,
+      "height": 960,
+      "bytes": 128324
+    },
+    "expanded-20261126-travel-006": {
+      "width": 960,
+      "height": 480,
+      "bytes": 87939
+    },
+    "expanded-20261126-art-006": {
+      "width": 539,
+      "height": 960,
+      "bytes": 162919
+    },
+    "collected-20261125-018": {
+      "width": 720,
+      "height": 960,
+      "bytes": 103530
+    },
+    "expanded-20261126-portrait-007": {
+      "width": 644,
+      "height": 960,
+      "bytes": 111802
+    },
+    "expanded-20261126-art-007": {
+      "width": 720,
+      "height": 960,
+      "bytes": 155181
+    },
+    "collected-20261125-019": {
+      "width": 720,
+      "height": 960,
+      "bytes": 108282
+    },
+    "expanded-20261126-portrait-008": {
+      "width": 640,
+      "height": 960,
+      "bytes": 50207
+    },
+    "expanded-20261126-art-008": {
+      "width": 720,
+      "height": 960,
+      "bytes": 139346
+    },
+    "collected-20261125-020": {
+      "width": 720,
+      "height": 960,
+      "bytes": 101490
+    },
+    "expanded-20261126-portrait-009": {
+      "width": 640,
+      "height": 960,
+      "bytes": 48488
+    },
+    "expanded-20261126-art-009": {
+      "width": 720,
+      "height": 960,
+      "bytes": 130075
+    },
+    "collected-20261125-021": {
+      "width": 720,
+      "height": 960,
+      "bytes": 109483
+    },
+    "expanded-20261126-portrait-010": {
+      "width": 640,
+      "height": 960,
+      "bytes": 137218
+    },
+    "expanded-20261126-art-010": {
+      "width": 960,
+      "height": 734,
+      "bytes": 173940
+    },
+    "collected-20261125-022": {
+      "width": 720,
+      "height": 960,
+      "bytes": 60747
+    },
+    "expanded-20261126-portrait-011": {
+      "width": 640,
+      "height": 960,
+      "bytes": 101951
+    },
+    "expanded-20261126-travel-011": {
+      "width": 960,
+      "height": 480,
+      "bytes": 89429
+    },
+    "expanded-20261126-art-011": {
+      "width": 540,
+      "height": 960,
+      "bytes": 151752
+    },
+    "collected-20261125-023": {
+      "width": 720,
+      "height": 960,
+      "bytes": 83569
+    },
+    "expanded-20261126-portrait-012": {
+      "width": 640,
+      "height": 960,
+      "bytes": 164837
+    },
+    "expanded-20261126-travel-012": {
+      "width": 960,
+      "height": 480,
+      "bytes": 142532
+    },
+    "expanded-20261126-art-012": {
+      "width": 960,
+      "height": 960,
+      "bytes": 103829
+    },
+    "collected-20261125-024": {
+      "width": 960,
+      "height": 960,
+      "bytes": 83568
+    },
+    "expanded-20261126-portrait-013": {
+      "width": 960,
+      "height": 960,
+      "bytes": 156250
+    },
+    "expanded-20261126-art-013": {
+      "width": 720,
+      "height": 960,
+      "bytes": 161676
+    },
+    "collected-20261125-025": {
+      "width": 718,
+      "height": 960,
+      "bytes": 138751
+    },
+    "expanded-20261126-portrait-014": {
+      "width": 720,
+      "height": 960,
+      "bytes": 101026
+    },
+    "expanded-20261126-travel-014": {
+      "width": 960,
+      "height": 480,
+      "bytes": 135690
+    },
+    "expanded-20261126-art-014": {
+      "width": 728,
+      "height": 960,
+      "bytes": 130228
+    },
+    "collected-20261125-026": {
+      "width": 720,
+      "height": 960,
+      "bytes": 209919
+    },
+    "expanded-20261126-portrait-015": {
+      "width": 644,
+      "height": 960,
+      "bytes": 125184
+    },
+    "expanded-20261126-art-015": {
+      "width": 721,
+      "height": 960,
+      "bytes": 106174
+    },
+    "collected-20261125-027": {
+      "width": 960,
+      "height": 960,
+      "bytes": 134312
+    },
+    "expanded-20261126-portrait-016": {
+      "width": 640,
+      "height": 960,
+      "bytes": 74156
+    },
+    "expanded-20261126-art-016": {
+      "width": 540,
+      "height": 960,
+      "bytes": 101784
+    },
+    "collected-20261125-028": {
+      "width": 720,
+      "height": 960,
+      "bytes": 174360
+    },
+    "expanded-20261126-portrait-017": {
+      "width": 640,
+      "height": 960,
+      "bytes": 86292
+    },
+    "expanded-20261126-art-017": {
+      "width": 718,
+      "height": 960,
+      "bytes": 228468
+    },
+    "collected-20261125-029": {
+      "width": 751,
+      "height": 960,
+      "bytes": 88871
+    },
+    "expanded-20261126-portrait-018": {
+      "width": 731,
+      "height": 960,
+      "bytes": 113433
+    },
+    "expanded-20261126-art-018": {
+      "width": 540,
+      "height": 960,
+      "bytes": 98855
+    },
+    "collected-20261125-030": {
+      "width": 720,
+      "height": 960,
+      "bytes": 121409
+    },
+    "expanded-20261126-portrait-019": {
+      "width": 640,
+      "height": 960,
+      "bytes": 129924
+    },
+    "expanded-20261126-art-019": {
+      "width": 720,
+      "height": 960,
+      "bytes": 281783
+    },
+    "collected-20261125-031": {
+      "width": 720,
+      "height": 960,
+      "bytes": 112190
+    },
+    "expanded-20261126-portrait-020": {
+      "width": 640,
+      "height": 960,
+      "bytes": 135326
+    },
+    "expanded-20261126-art-020": {
+      "width": 720,
+      "height": 960,
+      "bytes": 114019
+    },
+    "collected-20261125-032": {
+      "width": 720,
+      "height": 960,
+      "bytes": 97135
+    },
+    "expanded-20261126-portrait-021": {
+      "width": 960,
+      "height": 960,
+      "bytes": 127341
+    },
+    "expanded-20261126-travel-021": {
+      "width": 960,
+      "height": 480,
+      "bytes": 182519
+    },
+    "expanded-20261126-art-021": {
+      "width": 640,
+      "height": 960,
+      "bytes": 86893
+    },
+    "collected-20261125-033": {
+      "width": 751,
+      "height": 960,
+      "bytes": 120875
+    },
+    "expanded-20261126-portrait-022": {
+      "width": 960,
+      "height": 960,
+      "bytes": 126736
+    },
+    "expanded-20261126-art-022": {
+      "width": 774,
+      "height": 960,
+      "bytes": 84474
+    },
+    "collected-20261125-034": {
+      "width": 720,
+      "height": 960,
+      "bytes": 110119
+    },
+    "expanded-20261126-portrait-023": {
+      "width": 960,
+      "height": 960,
+      "bytes": 165677
+    },
+    "expanded-20261126-art-023": {
+      "width": 717,
+      "height": 960,
+      "bytes": 75962
+    },
+    "collected-20261125-035": {
+      "width": 720,
+      "height": 960,
+      "bytes": 180678
+    },
+    "expanded-20261126-portrait-024": {
+      "width": 768,
+      "height": 960,
+      "bytes": 79159
+    },
+    "expanded-20261126-art-024": {
+      "width": 640,
+      "height": 960,
+      "bytes": 89062
+    },
+    "collected-20261125-036": {
+      "width": 720,
+      "height": 960,
+      "bytes": 90661
+    },
+    "expanded-20261126-portrait-025": {
+      "width": 640,
+      "height": 960,
+      "bytes": 78776
+    },
+    "expanded-20261126-art-025": {
+      "width": 717,
+      "height": 960,
+      "bytes": 83135
+    },
+    "collected-20261125-037": {
+      "width": 752,
+      "height": 960,
+      "bytes": 105361
+    },
+    "expanded-20261126-portrait-026": {
+      "width": 644,
+      "height": 960,
+      "bytes": 58878
+    },
+    "expanded-20261126-art-026": {
+      "width": 960,
+      "height": 960,
+      "bytes": 213823
+    },
+    "collected-20261125-038": {
+      "width": 720,
+      "height": 960,
+      "bytes": 112715
+    },
+    "expanded-20261126-portrait-027": {
+      "width": 600,
+      "height": 960,
+      "bytes": 51177
+    },
+    "expanded-20261126-travel-027": {
+      "width": 960,
+      "height": 540,
+      "bytes": 127906
+    },
+    "expanded-20261126-art-027": {
+      "width": 960,
+      "height": 960,
+      "bytes": 156801
+    },
+    "collected-20261125-039": {
+      "width": 720,
+      "height": 960,
+      "bytes": 141856
+    },
+    "expanded-20261126-portrait-028": {
+      "width": 774,
+      "height": 960,
+      "bytes": 32446
+    },
+    "expanded-20261126-travel-028": {
+      "width": 960,
+      "height": 480,
+      "bytes": 119754
+    },
+    "expanded-20261126-art-028": {
+      "width": 960,
+      "height": 960,
+      "bytes": 154125
+    },
+    "collected-20261125-040": {
+      "width": 720,
+      "height": 960,
+      "bytes": 117174
+    },
+    "expanded-20261126-portrait-029": {
+      "width": 768,
+      "height": 960,
+      "bytes": 87400
+    },
+    "expanded-20261126-art-029": {
+      "width": 640,
+      "height": 960,
+      "bytes": 76222
+    },
+    "collected-20261125-041": {
+      "width": 754,
+      "height": 960,
+      "bytes": 133837
+    },
+    "expanded-20261126-portrait-030": {
+      "width": 717,
+      "height": 960,
+      "bytes": 122912
+    },
+    "expanded-20261126-travel-030": {
+      "width": 960,
+      "height": 480,
+      "bytes": 95246
+    },
+    "expanded-20261126-art-030": {
+      "width": 960,
+      "height": 720,
+      "bytes": 124154
+    },
+    "collected-20261125-042": {
+      "width": 720,
+      "height": 960,
+      "bytes": 73299
+    },
+    "expanded-20261126-portrait-031": {
+      "width": 960,
+      "height": 717,
+      "bytes": 152995
+    },
+    "expanded-20261126-art-031": {
+      "width": 960,
+      "height": 960,
+      "bytes": 142467
+    },
+    "collected-20261125-043": {
+      "width": 720,
+      "height": 960,
+      "bytes": 81264
+    },
+    "expanded-20261126-portrait-032": {
+      "width": 768,
+      "height": 960,
+      "bytes": 114973
+    },
+    "expanded-20261126-travel-032": {
+      "width": 960,
+      "height": 459,
+      "bytes": 100460
+    },
+    "expanded-20261126-art-032": {
+      "width": 960,
+      "height": 960,
+      "bytes": 105904
+    },
+    "collected-20261125-044": {
+      "width": 720,
+      "height": 960,
+      "bytes": 139403
+    },
+    "expanded-20261126-portrait-033": {
+      "width": 701,
+      "height": 960,
+      "bytes": 94127
+    },
+    "expanded-20261126-travel-033": {
+      "width": 960,
+      "height": 720,
+      "bytes": 181176
+    },
+    "expanded-20261126-art-033": {
+      "width": 960,
+      "height": 960,
+      "bytes": 185508
+    },
+    "collected-20261125-045": {
+      "width": 755,
+      "height": 960,
+      "bytes": 127316
+    },
+    "expanded-20261126-portrait-034": {
+      "width": 644,
+      "height": 960,
+      "bytes": 160517
+    },
+    "expanded-20261126-art-034": {
+      "width": 960,
+      "height": 960,
+      "bytes": 117598
+    },
+    "collected-20261125-046": {
+      "width": 720,
+      "height": 960,
+      "bytes": 141048
+    },
+    "expanded-20261126-portrait-035": {
+      "width": 717,
+      "height": 960,
+      "bytes": 96885
+    },
+    "expanded-20261126-art-035": {
+      "width": 960,
+      "height": 960,
+      "bytes": 190848
+    },
+    "collected-20261125-047": {
+      "width": 720,
+      "height": 960,
+      "bytes": 215073
+    },
+    "expanded-20261126-portrait-036": {
+      "width": 960,
+      "height": 960,
+      "bytes": 85004
+    },
+    "expanded-20261126-art-036": {
+      "width": 717,
+      "height": 960,
+      "bytes": 223672
+    },
+    "collected-20261125-048": {
+      "width": 540,
+      "height": 960,
+      "bytes": 57948
+    },
+    "expanded-20261126-portrait-037": {
+      "width": 549,
+      "height": 960,
+      "bytes": 35157
+    },
+    "expanded-20261126-travel-037": {
+      "width": 960,
+      "height": 320,
+      "bytes": 69881
+    },
+    "expanded-20261126-art-037": {
+      "width": 960,
+      "height": 960,
+      "bytes": 200358
+    },
+    "collected-20261125-049": {
+      "width": 753,
+      "height": 960,
+      "bytes": 122193
+    },
+    "expanded-20261126-portrait-038": {
+      "width": 644,
+      "height": 960,
+      "bytes": 102464
+    },
+    "expanded-20261126-travel-038": {
+      "width": 960,
+      "height": 720,
+      "bytes": 254564
+    },
+    "expanded-20261126-art-038": {
+      "width": 774,
+      "height": 960,
+      "bytes": 147928
+    },
+    "collected-20261125-050": {
+      "width": 640,
+      "height": 960,
+      "bytes": 52692
+    },
+    "expanded-20261126-portrait-039": {
+      "width": 644,
+      "height": 960,
+      "bytes": 96340
+    },
+    "expanded-20261126-art-039": {
+      "width": 682,
+      "height": 960,
+      "bytes": 84810
+    },
+    "collected-20261125-051": {
+      "width": 540,
+      "height": 960,
+      "bytes": 41358
+    },
+    "expanded-20261126-portrait-040": {
+      "width": 717,
+      "height": 960,
+      "bytes": 90505
+    },
+    "expanded-20261126-art-040": {
+      "width": 960,
+      "height": 960,
+      "bytes": 239501
+    },
+    "collected-20261125-052": {
+      "width": 960,
+      "height": 720,
+      "bytes": 77953
+    },
+    "expanded-20261126-portrait-041": {
+      "width": 716,
+      "height": 960,
+      "bytes": 87846
+    },
+    "expanded-20261126-travel-041": {
+      "width": 960,
+      "height": 960,
+      "bytes": 357284
+    },
+    "expanded-20261126-art-041": {
+      "width": 640,
+      "height": 960,
+      "bytes": 40171
+    },
+    "collected-20261125-053": {
+      "width": 720,
+      "height": 960,
+      "bytes": 96757
+    },
+    "expanded-20261126-portrait-042": {
+      "width": 644,
+      "height": 960,
+      "bytes": 117384
+    },
+    "expanded-20261126-art-042": {
+      "width": 960,
+      "height": 960,
+      "bytes": 205263
+    },
+    "collected-20261125-054": {
+      "width": 960,
+      "height": 960,
+      "bytes": 105960
+    },
+    "expanded-20261126-portrait-043": {
+      "width": 717,
+      "height": 960,
+      "bytes": 74194
+    },
+    "expanded-20261126-art-043": {
+      "width": 717,
+      "height": 960,
+      "bytes": 212888
+    },
+    "collected-20261125-055": {
+      "width": 720,
+      "height": 960,
+      "bytes": 90191
+    },
+    "expanded-20261126-portrait-044": {
+      "width": 960,
+      "height": 960,
+      "bytes": 154333
+    },
+    "expanded-20261126-art-044": {
+      "width": 646,
+      "height": 960,
+      "bytes": 136122
+    },
+    "collected-20261125-056": {
+      "width": 720,
+      "height": 960,
+      "bytes": 115694
+    },
+    "expanded-20261126-portrait-045": {
+      "width": 593,
+      "height": 960,
+      "bytes": 103674
+    },
+    "expanded-20261126-travel-045": {
+      "width": 960,
+      "height": 640,
+      "bytes": 111001
+    },
+    "expanded-20261126-art-045": {
+      "width": 540,
+      "height": 960,
+      "bytes": 71076
+    },
+    "collected-20261125-057": {
+      "width": 720,
+      "height": 960,
+      "bytes": 174635
+    },
+    "expanded-20261126-portrait-046": {
+      "width": 549,
+      "height": 960,
+      "bytes": 23324
+    },
+    "expanded-20261126-art-046": {
+      "width": 960,
+      "height": 960,
+      "bytes": 243881
+    },
+    "collected-20261125-058": {
+      "width": 720,
+      "height": 960,
+      "bytes": 142403
+    },
+    "expanded-20261126-portrait-047": {
+      "width": 717,
+      "height": 960,
+      "bytes": 162245
+    },
+    "expanded-20261126-art-047": {
+      "width": 960,
+      "height": 960,
+      "bytes": 220303
+    },
+    "collected-20261125-059": {
+      "width": 742,
+      "height": 960,
+      "bytes": 183627
+    },
+    "expanded-20261126-portrait-048": {
+      "width": 717,
+      "height": 960,
+      "bytes": 71533
+    },
+    "expanded-20261126-travel-048": {
+      "width": 960,
+      "height": 528,
+      "bytes": 115623
+    },
+    "expanded-20261126-art-048": {
+      "width": 960,
+      "height": 960,
+      "bytes": 117368
+    },
+    "collected-20261125-060": {
+      "width": 720,
+      "height": 960,
+      "bytes": 64301
+    },
+    "expanded-20261126-portrait-049": {
+      "width": 747,
+      "height": 960,
+      "bytes": 116959
+    },
+    "expanded-20261126-travel-049": {
+      "width": 960,
+      "height": 540,
+      "bytes": 132724
+    },
+    "collected-20261125-061": {
+      "width": 720,
+      "height": 960,
+      "bytes": 136339
+    },
+    "expanded-20261126-portrait-050": {
+      "width": 571,
+      "height": 960,
+      "bytes": 92633
+    },
+    "expanded-20261126-art-050": {
+      "width": 960,
+      "height": 536,
+      "bytes": 143031
+    },
+    "collected-20261125-062": {
+      "width": 960,
+      "height": 926,
+      "bytes": 91453
+    },
+    "expanded-20261126-portrait-051": {
+      "width": 774,
+      "height": 960,
+      "bytes": 58236
+    },
+    "expanded-20261126-art-051": {
+      "width": 774,
+      "height": 960,
+      "bytes": 90557
+    },
+    "collected-20261125-063": {
+      "width": 720,
+      "height": 960,
+      "bytes": 67220
+    },
+    "expanded-20261126-portrait-052": {
+      "width": 796,
+      "height": 960,
+      "bytes": 79250
+    },
+    "expanded-20261126-travel-052": {
+      "width": 480,
+      "height": 960,
+      "bytes": 127239
+    },
+    "expanded-20261126-art-052": {
+      "width": 960,
+      "height": 524,
+      "bytes": 63104
+    },
+    "collected-20261125-064": {
+      "width": 720,
+      "height": 960,
+      "bytes": 108386
+    },
+    "expanded-20261126-portrait-053": {
+      "width": 536,
+      "height": 960,
+      "bytes": 65049
+    },
+    "expanded-20261126-art-053": {
+      "width": 536,
+      "height": 960,
+      "bytes": 122004
+    },
+    "collected-20261125-065": {
+      "width": 720,
+      "height": 960,
+      "bytes": 97949
+    },
+    "expanded-20261126-portrait-054": {
+      "width": 960,
+      "height": 960,
+      "bytes": 58559
+    },
+    "expanded-20261126-art-054": {
+      "width": 768,
+      "height": 960,
+      "bytes": 116453
+    },
+    "collected-20261125-066": {
+      "width": 540,
+      "height": 960,
+      "bytes": 70758
+    },
+    "expanded-20261126-portrait-055": {
+      "width": 701,
+      "height": 960,
+      "bytes": 151842
+    },
+    "expanded-20261126-art-055": {
+      "width": 960,
+      "height": 960,
+      "bytes": 204169
+    },
+    "collected-20261125-067": {
+      "width": 720,
+      "height": 960,
+      "bytes": 110693
+    },
+    "expanded-20261126-portrait-056": {
+      "width": 768,
+      "height": 960,
+      "bytes": 173017
+    },
+    "expanded-20261126-travel-056": {
+      "width": 960,
+      "height": 600,
+      "bytes": 137759
+    },
+    "expanded-20261126-art-056": {
+      "width": 717,
+      "height": 960,
+      "bytes": 170659
+    },
+    "collected-20261125-068": {
+      "width": 719,
+      "height": 960,
+      "bytes": 133777
+    },
+    "expanded-20261126-portrait-057": {
+      "width": 717,
+      "height": 960,
+      "bytes": 111643
+    },
+    "expanded-20261126-travel-057": {
+      "width": 960,
+      "height": 660,
+      "bytes": 196990
+    },
+    "expanded-20261126-art-057": {
+      "width": 720,
+      "height": 960,
+      "bytes": 209014
+    },
+    "collected-20261125-069": {
+      "width": 719,
+      "height": 960,
+      "bytes": 128399
+    },
+    "expanded-20261126-travel-058": {
+      "width": 960,
+      "height": 528,
+      "bytes": 82782
+    },
+    "expanded-20261126-art-058": {
+      "width": 960,
+      "height": 523,
+      "bytes": 105207
+    },
+    "collected-20261125-070": {
+      "width": 763,
+      "height": 960,
+      "bytes": 88178
+    },
+    "expanded-20261126-portrait-059": {
+      "width": 639,
+      "height": 960,
+      "bytes": 60146
+    },
+    "expanded-20261126-travel-059": {
+      "width": 960,
+      "height": 480,
+      "bytes": 69384
+    },
+    "expanded-20261126-art-059": {
+      "width": 644,
+      "height": 960,
+      "bytes": 169086
+    },
+    "collected-20261125-071": {
+      "width": 640,
+      "height": 960,
+      "bytes": 88920
+    },
+    "expanded-20261126-portrait-060": {
+      "width": 768,
+      "height": 960,
+      "bytes": 56651
+    },
+    "expanded-20261126-travel-060": {
+      "width": 960,
+      "height": 349,
+      "bytes": 106889
+    },
+    "expanded-20261126-art-060": {
+      "width": 536,
+      "height": 960,
+      "bytes": 66743
+    },
+    "collected-20261125-072": {
+      "width": 720,
+      "height": 960,
+      "bytes": 145332
+    },
+    "expanded-20261126-portrait-061": {
+      "width": 537,
+      "height": 960,
+      "bytes": 57788
+    },
+    "expanded-20261126-travel-061": {
+      "width": 960,
+      "height": 576,
+      "bytes": 183358
+    },
+    "expanded-20261126-art-061": {
+      "width": 960,
+      "height": 524,
+      "bytes": 104741
+    },
+    "collected-20261125-073": {
+      "width": 719,
+      "height": 960,
+      "bytes": 119383
+    },
+    "expanded-20261126-portrait-062": {
+      "width": 717,
+      "height": 960,
+      "bytes": 97778
+    },
+    "expanded-20261126-art-062": {
+      "width": 824,
+      "height": 960,
+      "bytes": 190200
+    },
+    "collected-20261125-074": {
+      "width": 719,
+      "height": 960,
+      "bytes": 101948
+    },
+    "expanded-20261126-portrait-063": {
+      "width": 640,
+      "height": 960,
+      "bytes": 62122
+    },
+    "expanded-20261126-travel-063": {
+      "width": 960,
+      "height": 480,
+      "bytes": 96872
+    },
+    "expanded-20261126-art-063": {
+      "width": 536,
+      "height": 960,
+      "bytes": 68915
+    },
+    "collected-20261125-075": {
+      "width": 720,
+      "height": 960,
+      "bytes": 105143
+    },
+    "expanded-20261126-art-064": {
+      "width": 960,
+      "height": 960,
+      "bytes": 118564
+    },
+    "collected-20261125-076": {
+      "width": 720,
+      "height": 960,
+      "bytes": 84057
+    },
+    "expanded-20261126-portrait-065": {
+      "width": 717,
+      "height": 960,
+      "bytes": 160218
+    },
+    "collected-20261125-077": {
+      "width": 701,
+      "height": 960,
+      "bytes": 101777
+    },
+    "expanded-20261126-portrait-066": {
+      "width": 540,
+      "height": 960,
+      "bytes": 61979
+    },
+    "expanded-20261126-art-066": {
+      "width": 960,
+      "height": 536,
+      "bytes": 155526
+    },
+    "collected-20261125-078": {
+      "width": 960,
+      "height": 960,
+      "bytes": 133503
+    },
+    "expanded-20261126-portrait-067": {
+      "width": 768,
+      "height": 960,
+      "bytes": 83205
+    },
+    "expanded-20261126-art-067": {
+      "width": 960,
+      "height": 536,
+      "bytes": 143202
+    },
+    "collected-20261125-079": {
+      "width": 636,
+      "height": 960,
+      "bytes": 111266
+    },
+    "expanded-20261126-portrait-068": {
+      "width": 960,
+      "height": 536,
+      "bytes": 82055
+    },
+    "expanded-20261126-art-068": {
+      "width": 960,
+      "height": 960,
+      "bytes": 89738
+    },
+    "collected-20261125-080": {
+      "width": 540,
+      "height": 960,
+      "bytes": 119800
+    },
+    "expanded-20261126-portrait-069": {
+      "width": 774,
+      "height": 960,
+      "bytes": 105588
+    },
+    "expanded-20261126-art-069": {
+      "width": 960,
+      "height": 960,
+      "bytes": 85197
+    },
+    "collected-20261125-081": {
+      "width": 640,
+      "height": 960,
+      "bytes": 78935
+    },
+    "expanded-20261126-portrait-070": {
+      "width": 717,
+      "height": 960,
+      "bytes": 139703
+    },
+    "expanded-20261126-art-070": {
+      "width": 960,
+      "height": 536,
+      "bytes": 174917
+    },
+    "collected-20261125-082": {
+      "width": 720,
+      "height": 960,
+      "bytes": 130870
+    },
+    "expanded-20261126-portrait-071": {
+      "width": 644,
+      "height": 960,
+      "bytes": 103830
+    },
+    "expanded-20261126-travel-071": {
+      "width": 960,
+      "height": 657,
+      "bytes": 154749
+    },
+    "expanded-20261126-art-071": {
+      "width": 960,
+      "height": 524,
+      "bytes": 44833
+    },
+    "collected-20261125-083": {
+      "width": 960,
+      "height": 960,
+      "bytes": 145936
+    },
+    "expanded-20261126-portrait-072": {
+      "width": 644,
+      "height": 960,
+      "bytes": 163194
+    },
+    "expanded-20261126-art-072": {
+      "width": 960,
+      "height": 960,
+      "bytes": 112330
+    },
+    "collected-20261125-084": {
+      "width": 717,
+      "height": 960,
+      "bytes": 95311
+    },
+    "expanded-20261126-portrait-073": {
+      "width": 642,
+      "height": 960,
+      "bytes": 66659
+    },
+    "expanded-20261126-art-073": {
+      "width": 720,
+      "height": 960,
+      "bytes": 328375
+    },
+    "collected-20261125-085": {
+      "width": 720,
+      "height": 960,
+      "bytes": 135422
+    },
+    "expanded-20261126-portrait-074": {
+      "width": 549,
+      "height": 960,
+      "bytes": 48987
+    },
+    "expanded-20261126-art-074": {
+      "width": 536,
+      "height": 960,
+      "bytes": 143204
+    },
+    "collected-20261125-086": {
+      "width": 960,
+      "height": 960,
+      "bytes": 164091
+    },
+    "expanded-20261126-portrait-075": {
+      "width": 548,
+      "height": 960,
+      "bytes": 46805
+    },
+    "expanded-20261126-art-075": {
+      "width": 877,
+      "height": 960,
+      "bytes": 166440
+    },
+    "collected-20261125-087": {
+      "width": 720,
+      "height": 960,
+      "bytes": 136650
+    },
+    "expanded-20261126-portrait-076": {
+      "width": 644,
+      "height": 960,
+      "bytes": 83474
+    },
+    "expanded-20261126-art-076": {
+      "width": 960,
+      "height": 960,
+      "bytes": 156455
+    },
+    "collected-20261125-088": {
+      "width": 720,
+      "height": 960,
+      "bytes": 139621
+    },
+    "expanded-20261126-portrait-077": {
+      "width": 701,
+      "height": 960,
+      "bytes": 78956
+    },
+    "expanded-20261126-art-077": {
+      "width": 960,
+      "height": 960,
+      "bytes": 128369
+    },
+    "collected-20261125-089": {
+      "width": 674,
+      "height": 960,
+      "bytes": 76521
+    },
+    "expanded-20261126-portrait-078": {
+      "width": 640,
+      "height": 960,
+      "bytes": 46461
+    },
+    "expanded-20261126-art-078": {
+      "width": 768,
+      "height": 960,
+      "bytes": 117973
+    },
+    "collected-20261125-090": {
+      "width": 720,
+      "height": 960,
+      "bytes": 130990
+    },
+    "expanded-20261126-portrait-079": {
+      "width": 717,
+      "height": 960,
+      "bytes": 106764
+    },
+    "expanded-20261126-art-079": {
+      "width": 960,
+      "height": 960,
+      "bytes": 124354
+    },
+    "collected-20261125-091": {
+      "width": 720,
+      "height": 960,
+      "bytes": 176124
+    },
+    "expanded-20261126-portrait-080": {
+      "width": 774,
+      "height": 960,
+      "bytes": 154679
+    },
+    "collected-20261125-092": {
+      "width": 720,
+      "height": 960,
+      "bytes": 76366
+    },
+    "expanded-20261126-portrait-081": {
+      "width": 960,
+      "height": 960,
+      "bytes": 186476
+    },
+    "expanded-20261126-travel-081": {
+      "width": 960,
+      "height": 480,
+      "bytes": 114606
+    },
+    "expanded-20261126-art-081": {
+      "width": 960,
+      "height": 960,
+      "bytes": 204709
+    },
+    "collected-20261125-093": {
+      "width": 640,
+      "height": 960,
+      "bytes": 66288
+    },
+    "expanded-20261126-portrait-082": {
+      "width": 549,
+      "height": 960,
+      "bytes": 74661
+    },
+    "expanded-20261126-travel-082": {
+      "width": 960,
+      "height": 657,
+      "bytes": 159183
+    },
+    "expanded-20261126-art-082": {
+      "width": 768,
+      "height": 960,
+      "bytes": 105271
+    },
+    "collected-20261125-094": {
+      "width": 720,
+      "height": 960,
+      "bytes": 131750
+    },
+    "expanded-20261126-portrait-083": {
+      "width": 717,
+      "height": 960,
+      "bytes": 122220
+    },
+    "expanded-20261126-travel-083": {
+      "width": 960,
+      "height": 480,
+      "bytes": 68544
+    },
+    "expanded-20261126-art-083": {
+      "width": 960,
+      "height": 717,
+      "bytes": 123802
+    },
+    "collected-20261125-095": {
+      "width": 720,
+      "height": 960,
+      "bytes": 124991
+    },
+    "expanded-20261126-portrait-084": {
+      "width": 774,
+      "height": 960,
+      "bytes": 127066
+    },
+    "expanded-20261126-art-084": {
+      "width": 960,
+      "height": 525,
+      "bytes": 117353
+    },
+    "collected-20261125-096": {
+      "width": 720,
+      "height": 960,
+      "bytes": 127363
+    },
+    "expanded-20261126-portrait-085": {
+      "width": 579,
+      "height": 960,
+      "bytes": 83275
+    },
+    "expanded-20261126-art-085": {
+      "width": 960,
+      "height": 960,
+      "bytes": 169370
+    },
+    "collected-20261125-097": {
+      "width": 720,
+      "height": 960,
+      "bytes": 108942
+    },
+    "expanded-20261126-portrait-086": {
+      "width": 644,
+      "height": 960,
+      "bytes": 129986
+    },
+    "expanded-20261126-art-086": {
+      "width": 960,
+      "height": 536,
+      "bytes": 105465
+    },
+    "collected-20261125-098": {
+      "width": 720,
+      "height": 960,
+      "bytes": 120549
+    },
+    "expanded-20261126-portrait-087": {
+      "width": 717,
+      "height": 960,
+      "bytes": 104334
+    },
+    "expanded-20261126-travel-087": {
+      "width": 960,
+      "height": 480,
+      "bytes": 147715
+    },
+    "expanded-20261126-art-087": {
+      "width": 768,
+      "height": 960,
+      "bytes": 152052
+    },
+    "collected-20261125-099": {
+      "width": 720,
+      "height": 960,
+      "bytes": 124333
+    },
+    "expanded-20261126-portrait-088": {
+      "width": 768,
+      "height": 960,
+      "bytes": 100834
+    },
+    "expanded-20261126-art-088": {
+      "width": 960,
+      "height": 960,
+      "bytes": 100157
+    },
+    "collected-20261125-100": {
+      "width": 720,
+      "height": 960,
+      "bytes": 118895
+    },
+    "expanded-20261126-portrait-089": {
+      "width": 717,
+      "height": 960,
+      "bytes": 187663
+    },
+    "expanded-20261126-art-089": {
+      "width": 960,
+      "height": 960,
+      "bytes": 209717
+    },
+    "case-watercolor": {
+      "width": 960,
+      "height": 720,
+      "bytes": 68253
+    },
+    "expanded-20261126-portrait-090": {
+      "width": 644,
+      "height": 960,
+      "bytes": 108542
+    },
+    "expanded-20261126-travel-090": {
+      "width": 960,
+      "height": 480,
+      "bytes": 115051
+    },
+    "expanded-20261126-art-090": {
+      "width": 960,
+      "height": 524,
+      "bytes": 65490
+    },
+    "case-avatar": {
+      "width": 960,
+      "height": 960,
+      "bytes": 120667
+    },
+    "expanded-20261126-portrait-091": {
+      "width": 720,
+      "height": 960,
+      "bytes": 142134
+    },
+    "expanded-20261126-travel-091": {
+      "width": 960,
+      "height": 480,
+      "bytes": 69120
+    },
+    "expanded-20261126-art-091": {
+      "width": 960,
+      "height": 960,
+      "bytes": 69416
+    },
+    "case-mirror": {
+      "width": 541,
+      "height": 960,
+      "bytes": 109176
+    },
+    "expanded-20261126-portrait-092": {
+      "width": 720,
+      "height": 960,
+      "bytes": 61263
+    },
+    "expanded-20261126-art-092": {
+      "width": 960,
+      "height": 960,
+      "bytes": 237014
+    },
+    "case-crayon": {
+      "width": 640,
+      "height": 960,
+      "bytes": 207701
+    },
+    "expanded-20261126-portrait-093": {
+      "width": 640,
+      "height": 960,
+      "bytes": 124500
+    },
+    "expanded-20261126-travel-093": {
+      "width": 960,
+      "height": 480,
+      "bytes": 89244
+    },
+    "expanded-20261126-art-093": {
+      "width": 960,
+      "height": 524,
+      "bytes": 136640
+    },
+    "expanded-20261126-portrait-094": {
+      "width": 777,
+      "height": 960,
+      "bytes": 64309
+    },
+    "expanded-20261126-travel-094": {
+      "width": 960,
+      "height": 452,
+      "bytes": 127102
+    },
+    "expanded-20261126-art-094": {
+      "width": 538,
+      "height": 960,
+      "bytes": 64596
+    },
+    "expanded-20261126-portrait-095": {
+      "width": 720,
+      "height": 960,
+      "bytes": 68586
+    },
+    "expanded-20261126-art-095": {
+      "width": 960,
+      "height": 717,
+      "bytes": 139215
+    }
+  },
+  "decorations": {
+    "assets/decorations/collected-20261125-001.jpg": {
+      "source": "assets/collected-20261125-001.jpg",
+      "width": 360,
+      "height": 360,
+      "bytes": 47917
+    },
+    "assets/decorations/collected-20261125-007.jpg": {
+      "source": "assets/collected-20261125-007.jpg",
+      "width": 270,
+      "height": 360,
+      "bytes": 28535
+    },
+    "assets/decorations/case-crayon.jpg": {
+      "source": "assets/case-crayon.webp",
+      "width": 240,
+      "height": 360,
+      "bytes": 38734
+    },
+    "assets/decorations/collected-20261125-002.jpg": {
+      "source": "assets/collected-20261125-002.jpg",
+      "width": 202,
+      "height": 360,
+      "bytes": 15436
+    },
+    "assets/decorations/case-avatar.jpg": {
+      "source": "assets/case-avatar.webp",
+      "width": 360,
+      "height": 360,
+      "bytes": 23999
+    },
+    "assets/decorations/case-watercolor.jpg": {
+      "source": "assets/case-watercolor.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 11983
+    }
+  }
+}

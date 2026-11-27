@@ -9,7 +9,7 @@ for (const width of [1440, 900, 390]) {
     const cards = [...document.querySelectorAll('#cards .card')];
     const gap = parseFloat(getComputedStyle(document.querySelector('#cards')).getPropertyValue('--masonry-gap'));
     const columns = new Map();
-    return cards.length === window.reframe.listPrompts().length && cards.every(card => {
+    return cards.length === Math.min(window.reframe.getState().pageSize, window.reframe.listPrompts().length) && cards.every(card => {
       const rect = card.getBoundingClientRect();
       const key = Math.round(rect.left);
       const previous = columns.get(key);
@@ -20,7 +20,7 @@ for (const width of [1440, 900, 390]) {
   const state = await page.evaluate(() => ({
     count: document.querySelectorAll('#cards .card').length,
     overflow: document.documentElement.scrollWidth > innerWidth,
-    order: [...document.querySelectorAll('#cards .card')].map(c => c.dataset.promptId).join() === window.reframe.listPrompts().map(c => c.id).join()
+    order: [...document.querySelectorAll('#cards .card')].map(c => c.dataset.promptId).join() === window.reframe.listPrompts().slice(0, window.reframe.getState().pageSize).map(c => c.id).join()
   }));
   if (state.overflow || !state.order) throw new Error('Masonry overflow or reading-order failure at ' + width);
   console.log('PASS independent columns, spacing, no overlap and source order at', width, state.count);

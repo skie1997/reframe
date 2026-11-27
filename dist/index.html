@@ -9,11 +9,11 @@
   <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('kapian-theme'))==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="alternate" type="application/json" href="prompts.json" title="指令数据">
-  <link rel="preload" href="assets/fonts/reframe-serif-ui.fe1ced3c7c65.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="typography.css?v=69e096825d09">
-  <link rel="stylesheet" href="style.css?v=fonts-69e096825d09">
+  <link rel="preload" href="assets/fonts/reframe-serif-ui.71445484bf5f.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="typography.css?v=aa45200cbee5">
+  <link rel="stylesheet" href="style.css?v=fonts-aa45200cbee5">
   <script src="catalog.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=20261127-drawer-2" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#collection">跳转到指令列表</a>
@@ -40,10 +40,10 @@
     <button class="icon-button" data-action="random" aria-label="随机打开一条萌宠指令" title="随机指令"><svg aria-hidden="true"><use href="#i-shuffle"/></svg></button>
     <button class="icon-button" data-action="help" aria-label="帮助" title="帮助"><svg aria-hidden="true"><use href="#i-info"/></svg></button>
     <button class="icon-button theme-toggle" data-action="theme" aria-label="切换到深色模式" title="切换到深色模式"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
-    <button class="primary add-button" data-action="submit"><svg aria-hidden="true"><use href="#i-plus"/></svg><span>收录</span></button>
+    <button class="primary add-button" data-action="submit"><svg aria-hidden="true"><use href="#i-plus"/></svg><span>本机收录</span></button>
   </div>
 </header>
-<section id="landing" class="landing" aria-label="复映首页"><div class="floating-gallery" aria-hidden="true"><div class="floating-photo f1"><img src="assets/case-watercolor.webp" alt="" draggable="false"></div><div class="floating-photo f2"><img src="assets/case-avatar.webp" alt="" draggable="false"></div><div class="floating-photo f3"><img src="assets/collected-20261125-002.jpg" alt="" draggable="false"></div><div class="floating-photo f4"><img src="assets/case-crayon.webp" alt="" draggable="false"></div><div class="floating-photo f5"><img src="assets/collected-20261125-007.jpg" alt="" draggable="false"></div><div class="floating-photo f6"><img src="assets/collected-20261125-001.jpg" alt="" draggable="false"></div><div class="floating-photo f7"><img src="assets/case-avatar.webp" alt="" draggable="false"></div><div class="floating-photo f8"><img src="assets/case-watercolor.webp" alt="" draggable="false"></div><div class="floating-photo f9"><img src="assets/collected-20261125-001.jpg" alt="" draggable="false"></div><div class="floating-photo f10"><img src="assets/case-crayon.webp" alt="" draggable="false"></div><div class="floating-photo f11"><img src="assets/collected-20261125-002.jpg" alt="" draggable="false"></div><div class="floating-photo f12"><img src="assets/collected-20261125-007.jpg" alt="" draggable="false"></div><div class="floating-photo f13"><img src="assets/case-watercolor.webp" alt="" draggable="false"></div><div class="floating-photo f14"><img src="assets/case-avatar.webp" alt="" draggable="false"></div><div class="floating-photo f15"><img src="assets/case-crayon.webp" alt="" draggable="false"></div><div class="floating-photo f16"><img src="assets/collected-20261125-001.jpg" alt="" draggable="false"></div></div><div class="landing-inner"><h1 class="landing-title">关于你的<br>一万种可能</h1>    <form id="searchForm" class="search-box" role="search">
+<section id="landing" class="landing" aria-label="复映首页"><div class="floating-gallery" aria-hidden="true"><div class="floating-photo f1"><img src="assets/decorations/case-watercolor.jpg" alt="" draggable="false"></div><div class="floating-photo f2"><img src="assets/decorations/case-avatar.jpg" alt="" draggable="false"></div><div class="floating-photo f3"><img src="assets/decorations/collected-20261125-002.jpg" alt="" draggable="false"></div><div class="floating-photo f4"><img src="assets/decorations/case-crayon.jpg" alt="" draggable="false"></div><div class="floating-photo f5"><img src="assets/decorations/collected-20261125-007.jpg" alt="" draggable="false"></div><div class="floating-photo f6"><img src="assets/decorations/collected-20261125-001.jpg" alt="" draggable="false"></div><div class="floating-photo f7"><img src="assets/decorations/case-avatar.jpg" alt="" draggable="false"></div><div class="floating-photo f8"><img src="assets/decorations/case-watercolor.jpg" alt="" draggable="false"></div><div class="floating-photo f9"><img src="assets/decorations/collected-20261125-001.jpg" alt="" draggable="false"></div><div class="floating-photo f10"><img src="assets/decorations/case-crayon.jpg" alt="" draggable="false"></div><div class="floating-photo f11"><img src="assets/decorations/collected-20261125-002.jpg" alt="" draggable="false"></div><div class="floating-photo f12"><img src="assets/decorations/collected-20261125-007.jpg" alt="" draggable="false"></div><div class="floating-photo f13"><img src="assets/decorations/case-watercolor.jpg" alt="" draggable="false"></div><div class="floating-photo f14"><img src="assets/decorations/case-avatar.jpg" alt="" draggable="false"></div><div class="floating-photo f15"><img src="assets/decorations/case-crayon.jpg" alt="" draggable="false"></div><div class="floating-photo f16"><img src="assets/decorations/collected-20261125-001.jpg" alt="" draggable="false"></div></div><div class="landing-inner"><h1 class="landing-title">关于你的<br>一万种可能</h1>    <form id="searchForm" class="search-box" role="search">
       <svg aria-hidden="true"><use href="#i-search"/></svg>
       <label for="search" class="sr-only">搜索指令</label>
       <input id="search" name="q" type="search" placeholder="搜索指令" autocomplete="off">
@@ -65,13 +65,18 @@
   
   <p id="resultStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
   <div id="cards" class="card-grid" aria-busy="true"></div>
+  <nav id="pagination" class="pagination" aria-label="指令分页" hidden>
+    <button class="secondary" type="button" data-action="previous-page">上一页</button>
+    <span id="pageNumber" aria-live="polite"></span>
+    <button class="secondary" type="button" data-action="next-page">下一页</button>
+  </nav>
   <section id="empty" class="empty" hidden><h2 id="emptyTitle">暂无结果</h2><button class="secondary" data-action="reset">清除筛选</button></section>
 </main>
 <footer><span>复映 REFRAME</span><button data-action="help">帮助</button></footer>
 <nav class="mobile-nav" aria-label="移动导航">
   <a href="./" data-view="all" aria-current="page"><svg aria-hidden="true"><use href="#i-grid"/></svg>发现</a>
   <a href="?view=favorites" data-view="favorites"><svg aria-hidden="true"><use href="#i-heart"/></svg>收藏</a>
-  <button data-action="submit"><svg aria-hidden="true"><use href="#i-plus"/></svg>收录</button>
+  <button data-action="submit"><svg aria-hidden="true"><use href="#i-plus"/></svg>本机收录</button>
 </nav>
 <dialog id="browseDrawer" class="browse-drawer" aria-labelledby="browseTitle">
   <div id="drawerToggleDock" class="drawer-toggle-dock"></div>
@@ -106,7 +111,7 @@
 </dialog>
 <dialog id="submit" class="small-dialog" aria-labelledby="submitTitle">
   <button class="close-dialog icon-button" data-action="close-dialog" aria-label="关闭收录"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
-  <h2 id="submitTitle">收录</h2>
+  <h2 id="submitTitle">本机收录</h2>
   <form id="submitForm">
     <label for="inputTitle">名称</label><input id="inputTitle" name="title" required maxlength="32">
     <label for="inputCategory">分类</label><select id="inputCategory" name="category"></select>

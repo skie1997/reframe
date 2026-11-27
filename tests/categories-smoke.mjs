@@ -8,9 +8,9 @@ for (const category of ['人像写真', '旅行风景', '艺术风格', '美食�
   const result = await page.evaluate(async () => {
     const items = window.reframe.listPrompts();
     const collected = items.filter(p => p.effectStatus === 'published-example');
-    const images = collected.map(p => document.querySelector(`[data-prompt-id="${p.id}"] img`));
+    const images = [...document.querySelectorAll('#cards img')];
     await Promise.all(images.map(image => { image.loading = 'eager'; return image.decode(); }));
-    return { count: collected.length, categories: [...new Set(items.map(p => p.category))], images: images.every(image => image.naturalWidth > 0) };
+    return { count: collected.length, categories: [...new Set(items.map(p => p.category))], images: images.length <= 24 && images.every(image => image.naturalWidth > 0) };
   });
   if (result.count !== 100 || !result.images || result.categories.join() !== category) throw new Error('Category/image failure: ' + category);
   await page.click('.card[data-prompt-id^="expanded-20261126-"] .card-link >> nth=0');
@@ -26,5 +26,5 @@ for (const category of ['人像写真', '旅行风景', '艺术风格', '美食�
   await page.waitForFunction(() => document.querySelector('#toast').textContent === '已复制');
   await page.press('#copyDetail', 'Escape');
   await page.waitForFunction(() => !document.querySelector('#detail').open && window.reframe.getState().selectedId === null);
-  console.log('PASS category, 100 real images, source, prompt and copy:', category);
+  console.log('PASS category, 100 sourced records, bounded previews, source, prompt and copy:', category);
 }

@@ -7,7 +7,7 @@ await page.waitForFunction(() => document.querySelector('#browseDrawer').open &&
 check(await page.evaluate(() => document.querySelector('#browseDrawer #collection') && document.body.dataset.landingCompact === 'false' && getComputedStyle(document.body).overflow === 'hidden'), 'drawer opens over unchanged homepage');
 await page.click('[data-category="萌宠世界"]');
 check(await page.evaluate(() => window.reframe.listPrompts().length >= 10 && window.reframe.getState().drawerOpen), 'filter within drawer');
-await page.click('.card[data-prompt-id="case-watercolor"] .card-link');
+await page.click('#cards .card:first-child .card-link');
 await page.waitForSelector('#detail[open]');
 await page.click('#copyDetail');
 await page.waitForFunction(() => document.querySelector('#toast').textContent === '已复制');
