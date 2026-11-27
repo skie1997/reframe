@@ -302,27 +302,15 @@
   }
   async function sharePrompt(button) {
     if (!selected || button.disabled) return;
-    const item = selected;
-    const local = custom.some(entry => entry.id === item.id);
-    const data = local
-      ? { title: `${item.title} · 复映 REFRAME`, text: item.prompt }
-      : { title: `${item.title} · 复映 REFRAME`, url: promptURL(item.id) };
+    if (custom.some(entry => entry.id === selected.id)) {
+      notify('本机收录仅保存在当前设备，暂不能分享链接');
+      return;
+    }
+    const url = promptURL(selected.id);
     button.disabled = true;
     button.setAttribute('aria-busy', 'true');
     try {
-      if (typeof navigator.share === 'function') {
-        try {
-          if (!navigator.canShare || navigator.canShare(data)) {
-            await navigator.share(data);
-            return;
-          }
-        } catch (error) {
-          if (error?.name === 'AbortError') return;
-        }
-      }
-      await copyText(local ? item.prompt : data.url,
-        local ? '指令已复制，可粘贴分享' : '链接已复制，可粘贴分享',
-        local ? '复制失败，请选择指令文字复制' : '链接复制失败，请使用浏览器的分享菜单');
+      await copyText(url, '链接已拷贝', '链接拷贝失败，请重试');
     } finally {
       button.disabled = false;
       button.removeAttribute('aria-busy');
@@ -353,7 +341,7 @@
       : item.promptKind === 'adapted-from-description' ? '指令由原帖描述整理。' : '';
     $('#detailStatus').textContent = origin + info.description;
     $('.image-info').open = true;
-    $('#shareDetail').setAttribute('aria-label', custom.some(entry => entry.id === item.id) ? '分享指令文字' : '分享这条指令');
+    $('#shareDetail').setAttribute('aria-label', custom.some(entry => entry.id === item.id) ? '本机收录暂不能分享链接' : '分享这条指令');
     elements.detail.dataset.promptId = item.id;
     elements.detail.dataset.effectStatus = item.effectStatus;
     updateDetailSave();
@@ -423,7 +411,7 @@
     'copy-detail'() { if (selected) copyText(selected.prompt); },
     'save-detail'() { if (selected) toggleFavorite(selected.id); },
     share: sharePrompt,
-    'copy-link'() { if (selected) copyText(location.href, '链接已复制'); }
+    'copy-link'() { sharePrompt($('#shareDetail')); }
   };
   elements.chips.innerHTML = catalog.categories.map(category => `<button type="button" data-category="${escapeHTML(category.value)}" aria-pressed="false">${escapeHTML(category.label)}</button>`).join('');
   $('#inputCategory').innerHTML = catalog.categories.slice(1).map(category => `<option value="${escapeHTML(category.value)}">${escapeHTML(category.label)}</option>`).join('');
