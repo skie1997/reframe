@@ -19,7 +19,7 @@ for (const category of ['人像写真', '旅行风景', '艺术风格', '美食�
     id: window.reframe.getState().selectedId,
     prompt: document.querySelector('#detailPrompt').textContent,
     source: document.querySelector('#detailSource a')?.href,
-    provenance: document.querySelector('#promptOrigin').textContent
+    provenance: document.querySelector('#detailStatus').textContent
   }));
   if (!detail.id.startsWith('expanded-20261126-') || detail.prompt.length < 50 || !detail.source?.startsWith('https://') || !detail.provenance.includes('复测')) throw new Error('Detail provenance failure: ' + category);
   await page.click('#copyDetail');

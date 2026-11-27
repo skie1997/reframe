@@ -147,8 +147,11 @@
     if (url.href !== location.href) history[push ? 'pushState' : 'replaceState'](null, '', url);
   }
   function notify(message) {
-    $('#toast').textContent = message;
-    $('#toast').classList.add('visible');
+    const toast = $('#toast');
+    const host = $$('dialog[open]').at(-1) || document.body;
+    if (toast.parentElement !== host) host.append(toast);
+    toast.textContent = message;
+    toast.classList.add('visible');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => $('#toast').classList.remove('visible'), 1800);
   }
@@ -278,8 +281,8 @@
     button.classList.toggle('saved', saved);
     button.querySelector('span').textContent = saved ? '已收藏' : '收藏';
   }
-  async function copyText(value, message = '已复制') {
-    try { await navigator.clipboard.writeText(value); notify(message); return; }
+  async function copyText(value, message = '已复制', failureMessage = '复制失败，请选择指令文字复制') {
+    try { await navigator.clipboard.writeText(value); notify(message); return true; }
     catch { /* Clipboard API may be unavailable on local HTTP or denied by the host. */ }
     const field = document.createElement('textarea');
     field.value = value;
@@ -289,7 +292,42 @@
     let copied = false;
     try { copied = document.execCommand('copy'); } catch { /* Report the failed action below. */ }
     field.remove();
-    notify(copied ? message : '复制失败，请选择指令文字复制');
+    notify(copied ? message : failureMessage);
+    return copied;
+  }
+  function promptURL(id) {
+    const url = new URL('./', location.href);
+    url.hash = `prompt/${encodeURIComponent(id)}`;
+    return url.href;
+  }
+  async function sharePrompt(button) {
+    if (!selected || button.disabled) return;
+    const item = selected;
+    const local = custom.some(entry => entry.id === item.id);
+    const data = local
+      ? { title: `${item.title} · 复映 REFRAME`, text: item.prompt }
+      : { title: `${item.title} · 复映 REFRAME`, url: promptURL(item.id) };
+    button.disabled = true;
+    button.setAttribute('aria-busy', 'true');
+    try {
+      if (typeof navigator.share === 'function') {
+        try {
+          if (!navigator.canShare || navigator.canShare(data)) {
+            await navigator.share(data);
+            return;
+          }
+        } catch (error) {
+          if (error?.name === 'AbortError') return;
+        }
+      }
+      await copyText(local ? item.prompt : data.url,
+        local ? '指令已复制，可粘贴分享' : '链接已复制，可粘贴分享',
+        local ? '复制失败，请选择指令文字复制' : '链接复制失败，请使用浏览器的分享菜单');
+    } finally {
+      button.disabled = false;
+      button.removeAttribute('aria-busy');
+      if (elements.detail.open && button.isConnected) button.focus({ preventScroll: true });
+    }
   }
   function showDetail(id) {
     const item = prompts.find(value => value.id === id);
@@ -302,9 +340,6 @@
     $('#effectLabel').textContent = info.label;
     $('#detailMaterial').textContent = item.material || '清晰的原始照片';
     $('#detailPrompt').textContent = item.prompt;
-    const origin = $('#promptOrigin');
-    origin.textContent = item.promptNote || '';
-    origin.hidden = !item.promptNote;
     const source = $('#detailSource');
     source.textContent = '';
     if (catalog.validSourceURL(item.sourceUrl)) {
@@ -314,8 +349,11 @@
       source.append(link);
       if (item.sourcePublishedAt) source.append(document.createTextNode(`（${item.sourcePublishedAt}）`));
     } else source.textContent = item.source || '未记录';
-    $('#detailStatus').textContent = info.description;
-    $('.image-info').open = false;
+    const origin = item.promptKind === 'reconstructed' ? '指令按画面整理，非原帖完整口令。'
+      : item.promptKind === 'adapted-from-description' ? '指令由原帖描述整理。' : '';
+    $('#detailStatus').textContent = origin + info.description;
+    $('.image-info').open = true;
+    $('#shareDetail').setAttribute('aria-label', custom.some(entry => entry.id === item.id) ? '分享指令文字' : '分享这条指令');
     elements.detail.dataset.promptId = item.id;
     elements.detail.dataset.effectStatus = item.effectStatus;
     updateDetailSave();
@@ -384,6 +422,7 @@
     save(button) { toggleFavorite(button.dataset.id); },
     'copy-detail'() { if (selected) copyText(selected.prompt); },
     'save-detail'() { if (selected) toggleFavorite(selected.id); },
+    share: sharePrompt,
     'copy-link'() { if (selected) copyText(location.href, '链接已复制'); }
   };
   elements.chips.innerHTML = catalog.categories.map(category => `<button type="button" data-category="${escapeHTML(category.value)}" aria-pressed="false">${escapeHTML(category.label)}</button>`).join('');
@@ -466,6 +505,7 @@
       }
     });
     dialog.addEventListener('close', () => {
+      if (dialog.contains($('#toast'))) document.body.append($('#toast'));
       if (dialog !== elements.detail) return;
       const id = selected?.id;
       clearDetailHash();

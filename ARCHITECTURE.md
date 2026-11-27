@@ -17,6 +17,7 @@
 - `window.reframe.getState()` 返回当前状态；`listPrompts()` 返回当前筛选结果；`getPrompt(id)` 返回一条完整内容。返回值是副本，此接口不执行写入。
 - 排序使用与主题一致的自定义列表框，提供“推荐”和“最近收录”；方向键、Enter、Escape 及外部点击可操作。保留 `#sort.value` / `change` 接口和既有排序链接，当前选项通过 `aria-selected` 暴露。`tests/sort-smoke.mjs` 覆盖菜单、焦点和 URL 同步。
 - HTML 提供 `rel=alternate` 的 `application/json` 数据链接。图片来源与实测状态保留在数据及详情中，不以视觉装饰替代。
+- 详情操作用 `[data-action="share"]` / `#shareDetail`：系统分享可用时传入案例标题和稳定详情 URL，不可用时复制链接；取消不触发复制。本机收录通过文字分享，不生成其他设备无法读取的本地案例链接。原 `copy-link` 动作处理器保留。图片信息默认展开，来源、工具及必要的指令整理状态放在此处；数据中的原始 `promptNote` 保留供审计。
 
 ## 本地数据兼容
 

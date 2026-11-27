@@ -14,8 +14,20 @@ await page.waitForSelector('#detail[open]');
 await check(await page.evaluate(() => location.hash === '#prompt/case-watercolor' && window.reframe.getState().selectedId === 'case-watercolor'), 'card navigation opens the correct prompt');
 await page.click('#copyDetail');
 await page.waitForFunction(() => document.querySelector('#toast').textContent === '已复制');
-await page.click('[data-action="copy-link"]');
-await page.waitForFunction(() => document.querySelector('#toast').textContent === '链接已复制');
+await page.evaluate(() => {
+  window.shareDescriptor = Object.getOwnPropertyDescriptor(navigator, 'share');
+  Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
+});
+try {
+  await page.click('[data-action="share"]');
+  await page.waitForFunction(() => document.querySelector('#toast').textContent === '链接已复制，可粘贴分享');
+} finally {
+  await page.evaluate(() => {
+    if (window.shareDescriptor) Object.defineProperty(navigator, 'share', window.shareDescriptor);
+    else delete navigator.share;
+    delete window.shareDescriptor;
+  });
+}
 await page.reload();
 await page.waitForSelector('#detail[open]');
 await check(await page.evaluate(() => window.reframe.getState().selectedId === 'case-watercolor' && document.querySelector('#effectLabel').textContent.includes('原帖效果')), 'deep link reload and image provenance');

@@ -9,11 +9,11 @@
   <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('kapian-theme'))==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="alternate" type="application/json" href="prompts.json" title="指令数据">
-  <link rel="preload" href="assets/fonts/reframe-serif-ui.71445484bf5f.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="typography.css?v=aa45200cbee5">
-  <link rel="stylesheet" href="style.css?v=fonts-aa45200cbee5">
+  <link rel="preload" href="assets/fonts/reframe-serif-ui.6cecd2100e99.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="typography.css?v=8d9bdea33c9f">
+  <link rel="stylesheet" href="style.css?v=fonts-8d9bdea33c9f">
   <script src="catalog.js" defer></script>
-  <script src="app.js?v=20261127-drawer-2" defer></script>
+  <script src="app.js?v=20261127-share-1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#collection">跳转到指令列表</a>
@@ -28,6 +28,7 @@
 <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol>
 <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3M3 18h3c1.5 0 2.8-1.2 4-3M14 9c1.2-1.8 2.5-3 4-3h3M18 3l3 3-3 3M18 15l3 3-3 3"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4M8 15l-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0M16 9l1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0" transform="translate(1 0) scale(.9)"/></symbol></defs></svg>
 <header class="site-header">
@@ -91,14 +92,13 @@
       <h2 id="detailTitle"></h2>
       <dl class="material"><dt>照片</dt><dd id="detailMaterial"></dd></dl>
       <pre id="detailPrompt" class="prompt-text"></pre>
-      <p id="promptOrigin" class="prompt-origin" hidden></p>
       <div class="detail-actions">
         <button class="primary" id="copyDetail" data-action="copy-detail"><svg aria-hidden="true"><use href="#i-copy"/></svg>复制指令</button>
         <button class="secondary" id="saveDetail" data-action="save-detail" aria-pressed="false"><svg aria-hidden="true"><use href="#i-heart"/></svg><span>收藏</span></button>
-        <button class="icon-button" data-action="copy-link" aria-label="复制指令链接" title="复制链接"><svg aria-hidden="true"><use href="#i-link"/></svg></button>
+        <button class="secondary share-button" id="shareDetail" type="button" data-action="share" aria-label="分享这条指令"><svg aria-hidden="true"><use href="#i-share"/></svg><span>分享</span></button>
       </div>
       <a class="doubao-link" href="https://www.doubao.com/chat/" target="_blank" rel="noopener">打开豆包</a>
-      <details class="image-info"><summary>图片信息</summary><dl><dt>来源</dt><dd id="detailSource"></dd><dt>状态</dt><dd id="detailStatus"></dd></dl></details>
+      <details class="image-info" open><summary>图片信息</summary><dl><dt>来源</dt><dd id="detailSource"></dd><dt>状态</dt><dd id="detailStatus"></dd></dl></details>
     </div>
   </div>
 </dialog>
