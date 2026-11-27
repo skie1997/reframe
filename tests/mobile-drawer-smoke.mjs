@@ -30,6 +30,8 @@ await page.waitForFunction(() => window.reframe.getState().drawerPhase === 'open
 await page.cdp('Input.synthesizeScrollGesture', { x: 195, y: 600, yDistance: -320, gestureSourceType: 'touch' });
 await page.waitForFunction(() => document.querySelector('#drawerContent').scrollTop > 0);
 check(await page.evaluate(() => window.scrollY === 0 && document.querySelector('#drawerContent').scrollTop > 0), 'touch scroll stays inside the drawer');
+// The long image list can exceed the browser action helper's bounded wheel budget.
+await page.evaluate(() => document.querySelector('#pagination').scrollIntoView({ block: 'end' }));
 await page.click('[data-action="next-page"]');
 check(await page.evaluate(() => {
   const state = window.reframe.getState();

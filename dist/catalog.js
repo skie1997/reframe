@@ -44,11 +44,15 @@
   function selectPrompts(items, input, favorites = []) {
     const state = normalizeState(input);
     const saved = favorites instanceof Set ? favorites : new Set(Array.isArray(favorites) ? favorites : []);
-    const query = state.query.trim().toLocaleLowerCase();
+    const terms = state.query.normalize('NFKC').trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
     return items.filter(item =>
       (state.view !== 'favorites' || saved.has(item.id)) &&
       (state.category === 'all' || item.category === state.category) &&
-      (!query || [item.title, item.category, item.prompt, ...(item.tags || [])].join(' ').toLocaleLowerCase().includes(query))
+      terms.every(term => {
+        const tags = (item.tags || []).map(tag => tag.normalize('NFKC').toLocaleLowerCase());
+        if (term.startsWith('#')) return term === '#' || tags.includes(term.slice(1));
+        return [item.title, item.category, item.prompt, ...tags].join(' ').normalize('NFKC').toLocaleLowerCase().includes(term);
+      })
     ).sort((a, b) => {
       if (state.sort === 'newest') return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
       if (state.sort === 'popular') return (Number(b.uses) || 0) - (Number(a.uses) || 0);

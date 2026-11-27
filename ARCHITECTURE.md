@@ -9,7 +9,7 @@
 
 ## 浏览器状态与链接
 
-- `?q=手办`：搜索；`?category=萌宠世界`：分类；`?view=favorites`：当前设备收藏；`?sort=newest`：排序。
+- `?q=手办`：搜索；`?q=%23胶片`：精确标签；空格分隔多个词时全部匹配，`#` 词只匹配完整标签，支持全角井号和英文字母大小写归一化；`?category=萌宠世界`：分类；`?view=favorites`：当前设备收藏；`?sort=newest`：排序。
 - `?page=2`：Web 列表页码，每页最多 24 张卡片；筛选变化后回到第一页。`listPrompts()` 仍返回全部匹配记录，`getState()` 额外暴露 `page/pageCount/totalResults/pageSize`，不把未渲染条目误报为不存在。
 - `#prompt/15`：直接打开指令 15；刷新和前进后退可恢复状态。
 - `/` 聚焦搜索，Escape 关闭对话框。所有主要操作使用真实链接、按钮、表单和原生 dialog。
@@ -18,6 +18,8 @@
 - 排序使用与主题一致的自定义列表框，提供“推荐”和“最近收录”；方向键、Enter、Escape 及外部点击可操作。保留 `#sort.value` / `change` 接口和既有排序链接，当前选项通过 `aria-selected` 暴露。`tests/sort-smoke.mjs` 覆盖菜单、焦点和 URL 同步。
 - HTML 提供 `rel=alternate` 的 `application/json` 数据链接。图片来源与实测状态保留在数据及详情中，不以视觉装饰替代。
 - 详情操作用 `[data-action="share"]` / `#shareDetail`：直接拷贝稳定详情 URL，并在当前弹窗内提示“链接已拷贝”，不调用系统分享。本机收录点击分享时提示仅保存在当前设备，不生成无法在其他设备读取的本地案例链接。原 `copy-link` 动作处理器复用相同逻辑。图片信息默认展开，来源、工具及必要的指令整理状态放在此处；数据中的原始 `promptNote` 保留供审计。
+
+标签链接使用 `[data-action="search-tag"][data-tag]`，`href` 保留可直接打开的查询 URL，支持新标签页打开。卡片展示前三个标签，`#detailTags` 展示全部；与正文共用 `tags` 字段和筛选规则，不另存搜索索引。`scripts/enrich-tags.mjs` 可离线补充标签，依据标题和剔除否定描述后的中英文口令；修改后审阅内容 diff，再执行同步脚本。
 
 ## 本地数据兼容
 

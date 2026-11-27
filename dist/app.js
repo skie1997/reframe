@@ -13,6 +13,15 @@
   };
   const icon = name => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+  function tagLinks(tags = [], limit = tags.length) {
+    return [...new Set(tags)].filter(tag => tag.trim()).slice(0, limit).map(tag => {
+      const url = new URL(location.href);
+      url.searchParams.set('q', '#' + tag);
+      url.searchParams.delete('page');
+      url.hash = '';
+      return `<a class="case-tag" href="${escapeHTML(url.href)}" data-action="search-tag" data-tag="${escapeHTML(tag)}" aria-label="按标签搜索：${escapeHTML(tag)}">#${escapeHTML(tag)}</a>`;
+    }).join('');
+  }
   function readArray(key) {
     try { const value = JSON.parse(localStorage.getItem(key)); return Array.isArray(value) ? value : []; }
     catch { return []; }
@@ -199,12 +208,13 @@
         ? `assets/previews/${encodeURIComponent(item.id)}.jpg` : item.image;
       const imageHeight = width * (item.imageHeight / item.imageWidth || 1.25);
       const lines = Math.ceil(item.title.length / Math.max(1, Math.floor(width / 18)));
-      const initialSpan = Math.ceil((imageHeight + lines * 30 + 65 + gap) / 4);
+      const initialSpan = Math.ceil((imageHeight + lines * 30 + 105 + gap) / 4);
       return `<article style="grid-row-end:span ${initialSpan}" class="card" data-prompt-id="${id}" data-effect-status="${escapeHTML(item.effectStatus)}">
         <a class="card-link" href="#prompt/${encodeURIComponent(item.id)}" aria-labelledby="title-${id}">
           <figure><img src="${escapeHTML(preview)}" alt="" loading="lazy" decoding="async" ${item.imageWidth && item.imageHeight ? `width="${Number(item.imageWidth)}" height="${Number(item.imageHeight)}"` : ''}><figcaption>${escapeHTML(catalog.imageState(item).label)}</figcaption></figure>
           <h2 id="title-${id}">${title}</h2>
         </a>
+        <div class="case-tags" aria-label="案例标签">${tagLinks(item.tags, 3)}</div>
         <div class="card-actions">
           <button class="copy-card" data-action="copy" data-id="${id}" aria-label="复制${title}的指令">${icon('copy')}<span>复制</span></button>
           <button class="icon-button save-button ${saved ? 'saved' : ''}" data-action="save" data-id="${id}" aria-label="${saved ? '取消收藏' : '收藏'}${title}" aria-pressed="${saved}">${icon('heart')}</button>
@@ -323,6 +333,7 @@
     selected = item;
     const info = catalog.imageState(item);
     $('#detailTitle').textContent = item.title;
+    $('#detailTags').innerHTML = tagLinks(item.tags);
     $('#detailImage').src = item.image;
     $('#detailImage').alt = `${item.title}，${info.label}`;
     $('#effectLabel').textContent = info.label;
@@ -398,6 +409,15 @@
     'close-dialog'(button) { button.closest('dialog').close(); },
     'close-drawer'() { closeDrawer(); },
     'clear-search'() { setState({ query: '' }); elements.search.focus(); },
+    'search-tag'(link) {
+      if (elements.detail.open) elements.detail.close();
+      clearDetailHash();
+      landingCompact = true;
+      setState({ query: '#' + link.dataset.tag }, true);
+      if (elements.drawer.open) $('#drawerContent').scrollTo({ top: 0, behavior: 'instant' });
+      else window.scrollTo({ top: 0, behavior: 'instant' });
+      elements.collection.focus({ preventScroll: true });
+    },
     reset() { setState({ query: '', category: 'all' }); elements.search.focus(); },
     browse() { openDrawer(); },
     'previous-page'() { changePage(-1); },
@@ -418,7 +438,13 @@
   document.addEventListener('click', event => {
     const target = event.target.closest('[data-action], [data-view], [data-category]');
     if (!target) return;
-    if (target.dataset.action) { actions[target.dataset.action]?.(target); return; }
+    if (target.dataset.action) {
+      if (target.tagName === 'A') {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+      }
+      actions[target.dataset.action]?.(target); return;
+    }
     if (target.dataset.view) {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -530,10 +556,12 @@
       const item = {
         id: `custom-${Date.now()}`, title, prompt, category: data.get('category'),
         image: canvas.toDataURL('image/jpeg', .82), subtitle: '我的收录',
-        material: '生成效果时使用的原始照片', tags: ['我的收录'], featured: false,
+        material: '生成效果时使用的原始照片',
+        tags: [...new Set(String(data.get('tags') || '').split(/[\s,，、;；]+/).map(tag => tag.replace(/^[#＃]+/, '').trim()).filter(Boolean))].slice(0, 6), featured: false,
         platform: '豆包', effectStatus: 'user-reported', effectLabel: '用户上传 · 豆包效果',
         source: '用户上传', uses: 0, createdAt: new Date().toISOString()
       };
+      if (!item.tags.length) item.tags = ['我的收录'];
       if (!save(storageKeys.custom, [item, ...custom])) return;
       custom = [item, ...custom];
       prompts = [item, ...prompts];
@@ -567,7 +595,7 @@
     getPrompt: id => { const item = prompts.find(value => value.id === id); return item ? JSON.parse(JSON.stringify(item)) : null; }
   });
   applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
-  fetch('prompts.json').then(response => {
+  fetch('prompts.json?v=20261127-tags-1').then(response => {
     if (!response.ok) throw new Error('load');
     return response.json();
   }).then(data => {

@@ -51,6 +51,40 @@ test('recommendations, dates and popularity preserve their existing ordering sem
   const counts = catalog.selectPrompts(data, { sort: 'popular' }).map(p => p.uses);
   assert.deepEqual(counts, [...counts].sort((a, b) => b - a));
 });
+test('every published case has specific, unique tags and keeps its category tag', () => {
+  const categoryTags = { 萌宠世界: '萌宠', 人像写真: '人像', 旅行风景: '风景', 艺术风格: '艺术', 美食静物: '美食', 空间设计: '空间' };
+  for (const item of data) {
+    assert.ok(item.tags.length >= 3 && item.tags.length <= 6, item.id);
+    assert.equal(new Set(item.tags).size, item.tags.length, item.id);
+    assert.ok(item.tags.every(tag => tag.trim() === tag && tag.length > 0), item.id);
+    assert.ok(item.tags.includes(categoryTags[item.category]), item.id);
+  }
+  assert.ok(data.find(item => item.id === 'collected-20261125-001').tags.includes('贴纸'));
+  assert.ok(data.find(item => item.id === 'expanded-20261126-portrait-002').tags.includes('九宫格'));
+  assert.ok(data.find(item => item.title === '出租屋的奶油原木改造').tags.includes('奶油风'));
+});
+test('hashtag searches match exact tags, combine with text, category and favorites', () => {
+  const items = [
+    { id: 'tagged', title: '傍晚', category: '人像写真', prompt: 'Portrait with film grain', tags: ['胶片', '街拍', 'CCD'] },
+    { id: 'text-only', title: '胶片字样', category: '艺术风格', prompt: '文字设计', tags: ['贴纸'] },
+    { id: 'other', title: '清晨', category: '人像写真', prompt: 'Studio portrait', tags: ['胶片', '棚拍'] }
+  ];
+  const ids = input => catalog.selectPrompts(items, input, ['tagged']).map(item => item.id);
+  assert.deepEqual(ids({ query: '胶片' }), ['tagged', 'text-only', 'other']);
+  assert.deepEqual(ids({ query: '#胶片' }), ['tagged', 'other']);
+  assert.deepEqual(ids({ query: '＃ＣＣＤ' }), ['tagged']);
+  assert.deepEqual(ids({ query: '#胶片 #街拍' }), ['tagged']);
+  assert.deepEqual(ids({ query: '#胶片 傍晚' }), ['tagged']);
+  assert.deepEqual(ids({ query: '#胶片', view: 'favorites' }), ['tagged']);
+  assert.deepEqual(ids({ query: '#胶片', category: '艺术风格' }), []);
+  assert.deepEqual(ids({ query: '#片' }), []);
+});
+test('Chinese tags find English prompts across the full catalog', () => {
+  const results = catalog.selectPrompts(data, { query: '#水彩' });
+  assert.ok(results.some(item => /watercolou?r/i.test(item.prompt) && !item.title.includes('水彩')));
+  assert.ok(results.every(item => item.tags.includes('水彩')));
+  assert.ok(catalog.selectPrompts(data, { query: '#胶片 #街拍' }).length > 0);
+});
 test('selection does not mutate source data or persisted favorite IDs', () => {
   const before = JSON.stringify(data);
   const ids = new Set(['1', '3']);

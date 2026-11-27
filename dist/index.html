@@ -11,9 +11,9 @@
   <link rel="alternate" type="application/json" href="prompts.json" title="指令数据">
   <link rel="preload" href="assets/fonts/reframe-serif-ui.6cecd2100e99.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="typography.css?v=8d9bdea33c9f">
-  <link rel="stylesheet" href="style.css?v=fonts-8d9bdea33c9f">
-  <script src="catalog.js" defer></script>
-  <script src="app.js?v=20261127-copy-link-1" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261127-tags-1">
+  <script src="catalog.js?v=20261127-tags-1" defer></script>
+  <script src="app.js?v=20261127-tags-1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#collection">跳转到指令列表</a>
@@ -46,8 +46,8 @@
 </header>
 <section id="landing" class="landing" aria-label="复映首页"><div class="floating-gallery" aria-hidden="true"><div class="floating-photo f1"><img src="assets/decorations/case-watercolor.jpg" alt="" draggable="false"></div><div class="floating-photo f2"><img src="assets/decorations/case-avatar.jpg" alt="" draggable="false"></div><div class="floating-photo f3"><img src="assets/decorations/collected-20261125-002.jpg" alt="" draggable="false"></div><div class="floating-photo f4"><img src="assets/decorations/case-crayon.jpg" alt="" draggable="false"></div><div class="floating-photo f5"><img src="assets/decorations/collected-20261125-007.jpg" alt="" draggable="false"></div><div class="floating-photo f6"><img src="assets/decorations/collected-20261125-001.jpg" alt="" draggable="false"></div><div class="floating-photo f7"><img src="assets/decorations/case-avatar.jpg" alt="" draggable="false"></div><div class="floating-photo f8"><img src="assets/decorations/case-watercolor.jpg" alt="" draggable="false"></div><div class="floating-photo f9"><img src="assets/decorations/collected-20261125-001.jpg" alt="" draggable="false"></div><div class="floating-photo f10"><img src="assets/decorations/case-crayon.jpg" alt="" draggable="false"></div><div class="floating-photo f11"><img src="assets/decorations/collected-20261125-002.jpg" alt="" draggable="false"></div><div class="floating-photo f12"><img src="assets/decorations/collected-20261125-007.jpg" alt="" draggable="false"></div><div class="floating-photo f13"><img src="assets/decorations/case-watercolor.jpg" alt="" draggable="false"></div><div class="floating-photo f14"><img src="assets/decorations/case-avatar.jpg" alt="" draggable="false"></div><div class="floating-photo f15"><img src="assets/decorations/case-crayon.jpg" alt="" draggable="false"></div><div class="floating-photo f16"><img src="assets/decorations/collected-20261125-001.jpg" alt="" draggable="false"></div></div><div class="landing-inner"><h1 class="landing-title">关于你的<br>一万种可能</h1>    <form id="searchForm" class="search-box" role="search">
       <svg aria-hidden="true"><use href="#i-search"/></svg>
-      <label for="search" class="sr-only">搜索指令</label>
-      <input id="search" name="q" type="search" placeholder="搜索指令" autocomplete="off">
+      <label for="search" class="sr-only">搜索指令或标签</label>
+      <input id="search" name="q" type="search" placeholder="搜索指令或标签" autocomplete="off">
       <button type="button" id="clearSearch" class="icon-button" data-action="clear-search" aria-label="清空搜索" hidden><svg aria-hidden="true"><use href="#i-close"/></svg></button>
     </form><p class="landing-note">收集修图指令与真实效果，一键复制使用。</p><button id="browseToggle" class="landing-browse icon-button" data-action="browse" aria-label="浏览指令" aria-haspopup="dialog" aria-controls="browseDrawer" aria-expanded="false"><svg class="browse-symbol" viewBox="0 0 24 24" aria-hidden="true"><g class="browse-grid"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></g><g class="browse-cross"><path d="M7 7L17 17M17 7L7 17"/></g></svg></button></div></section>
 <main id="collection" class="collection" tabindex="-1">
@@ -90,6 +90,7 @@
     <figure class="detail-visual"><img id="detailImage" alt=""><figcaption id="effectLabel"></figcaption></figure>
     <div class="detail-body">
       <h2 id="detailTitle"></h2>
+      <div id="detailTags" class="case-tags" aria-label="案例标签"></div>
       <dl class="material"><dt>照片</dt><dd id="detailMaterial"></dd></dl>
       <pre id="detailPrompt" class="prompt-text"></pre>
       <div class="detail-actions">
@@ -115,6 +116,7 @@
   <form id="submitForm">
     <label for="inputTitle">名称</label><input id="inputTitle" name="title" required maxlength="32">
     <label for="inputCategory">分类</label><select id="inputCategory" name="category"></select>
+    <label for="inputTags">标签（选填）</label><input id="inputTags" name="tags" maxlength="100" placeholder="用空格或逗号分隔">
     <label for="inputPrompt">指令</label><textarea id="inputPrompt" name="prompt" required minlength="10" maxlength="3000" rows="5"></textarea>
     <label for="inputImage">豆包效果图</label><input id="inputImage" type="file" name="image" accept="image/jpeg,image/png,image/webp" aria-describedby="fileConstraints" required>
     <small id="fileConstraints">JPG / PNG / WebP · ≤3MB</small>
