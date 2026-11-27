@@ -21,6 +21,10 @@ python3 -m http.server 8765 --directory dist
 
 访问 http://localhost:8765。使用普通 HTML、CSS 和 JavaScript，无安装依赖。必须通过 HTTP 加载 JSON 数据。
 
+网页标题使用随 `dist/assets/fonts/` 发布的 Reframe Serif Web（Noto Serif CJK 字形子集），不依赖手机系统自带宋体或第三方字体 CDN。首页常用字预加载，其余案例标题独立打包，提供 WOFF2 与 WOFF 两种格式；字体更新后的资源地址自带版本，避免微信沿用旧样式缓存。正文保留系统无衬线字体。
+
+更新案例标题或界面文字后，用安装了 `fonttools` 和 `brotli` 的 Python 执行 `python scripts/build-web-font.py <NotoSerifCJKsc-Regular.otf路径>`。脚本检查中文字形覆盖、生成两组字体及样式、更新首页预加载链接；授权随网页发布于 `dist/assets/fonts/OFL.txt`。现有字体文件保留，供缓存中的旧版样式继续使用。
+
 ## 功能
 
 搜索、分类、排序、图片详情、指令复制、指令链接、随机萌宠指令、收藏、深浅色切换、帮助。Web 另外支持上传效果图并收录到本机。
