@@ -277,9 +277,82 @@ test('the native list does not send full prompts in a setData payload', () => {
   let payload;
   const instance = { ...definition, data: { ...definition.data }, setData(value) { payload = value; }, scheduleLayout() {} };
   instance.refresh();
-  assert.equal(payload.items.length, 604);
+  assert.equal(payload.items.length, 24);
+  assert.equal(payload.totalResults, 604);
+  assert.equal(payload.pageCount, 26);
   assert.ok(Buffer.byteLength(JSON.stringify(payload)) < 1024 * 1024);
   assert.ok(payload.items.every(item => !('prompt' in item)));
+  assert.ok(payload.items.every(item => item.tags.length === 3));
+});
+
+test('native pagination covers the full catalog and tag searches reset to the first page', () => {
+  let definition;
+  global.Page = value => { definition = value; };
+  global.wx = { getStorageSync: () => [], pageScrollTo() {} };
+  delete require.cache[require.resolve('../miniprogram/pages/index/index.js')];
+  require('../miniprogram/pages/index/index.js');
+  const instance = { ...definition, data: structuredClone(definition.data), setData(value) { Object.assign(this.data, value); }, scheduleLayout() {} };
+  instance.refresh();
+  const seen = instance.data.items.map(item => item.id);
+  for (let page = 2; page <= 26; page++) {
+    instance.changePage({ currentTarget: { dataset: { delta: 1 } } });
+    assert.equal(instance.data.page, page);
+    assert.ok(instance.data.items.length <= 24);
+    seen.push(...instance.data.items.map(item => item.id));
+  }
+  assert.deepEqual(seen, catalog.selectPrompts(data, {}).map(item => item.id));
+  assert.equal(instance.data.items.length, 4);
+  instance.applyTag('胶片');
+  assert.equal(instance.data.query, '#胶片');
+  assert.equal(instance.data.page, 1);
+  assert.equal(instance.data.totalResults, catalog.selectPrompts(data, { query: '#胶片' }).length);
+  assert.ok(instance.data.items.every(item => data.find(p => p.id === item.id).tags.includes('胶片')));
+  instance.search({ detail: { value: '#胶片 #街拍' } });
+  assert.equal(instance.data.totalResults, catalog.selectPrompts(data, { query: '#胶片 #街拍' }).length);
+  instance.data.drawerMounted = true;
+  instance.applyTag('萌宠');
+  assert.equal(instance.data.drawerMounted, true);
+  assert.equal(instance.data.totalResults, 104);
+});
+
+test('native detail tags return to existing results or redirect a standalone detail', () => {
+  let definition;
+  global.Page = value => { definition = value; };
+  delete require.cache[require.resolve('../miniprogram/pages/detail/detail.js')];
+  require('../miniprogram/pages/detail/detail.js');
+  const calls = [];
+  global.wx = { navigateBack: () => calls.push('back'), redirectTo: options => calls.push(options.url) };
+  global.getCurrentPages = () => [{ route: 'pages/index/index', applyTag: tag => calls.push(tag) }, {}];
+  const event = { currentTarget: { dataset: { tag: '胶片' } } };
+  definition.searchTag(event);
+  assert.deepEqual(calls, ['胶片', 'back']);
+  global.getCurrentPages = () => [{}];
+  definition.searchTag(event);
+  assert.equal(calls[2], '/pages/index/index?q=' + encodeURIComponent('#胶片'));
+});
+
+test('native share copies the public case URL and reports accurate success or failure', () => {
+  let definition;
+  global.Page = value => { definition = value; };
+  delete require.cache[require.resolve('../miniprogram/pages/detail/detail.js')];
+  require('../miniprogram/pages/detail/detail.js');
+  const copied = [], notices = [];
+  global.wx = {
+    setClipboardData(options) { copied.push(options.data); options.success(); options.complete(); },
+    showToast(options) { notices.push(options.title); }
+  };
+  const instance = { ...definition, data: { item: data[0] } };
+  instance.share();
+  assert.deepEqual(copied, ['https://skie1997.github.io/reframe/#prompt/' + encodeURIComponent(data[0].id)]);
+  assert.equal(notices.at(-1), '链接已拷贝');
+  assert.equal(instance.sharing, false);
+  wx.setClipboardData = options => { options.fail(); options.complete(); };
+  instance.share();
+  assert.equal(notices.at(-1), '链接拷贝失败，请重试');
+  instance.data.item = { ...data[0], id: 'custom-private' };
+  instance.share();
+  assert.equal(copied.length, 1);
+  assert.equal(notices.at(-1), '本机收录暂不能分享链接');
 });
 
 test('source codes use local files, reject invalid URLs and propagate write failures', async () => {

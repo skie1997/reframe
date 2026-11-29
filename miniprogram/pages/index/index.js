@@ -8,6 +8,7 @@ Page({
     theme: 'light', query: '', category: 'all', favoritesOnly: false, compact: false, motionPaused: false,
     drawerMounted: false, drawerOpen: false, drawerClosing: false, toggleStyle: '', toggleActive: false,
     sort: 'recommended', categories: catalog.categories, items: [],
+    page: 1, pageCount: 1, totalResults: 0, scrollTarget: '',
     sortLabels: ['推荐', '最近收录'], sortIndex: 0, copyingId: ''
   },
   onLoad(options) {
@@ -20,7 +21,7 @@ Page({
     this.refresh()
   },
   onHide() { this.setData({ motionPaused: true }) },
-  refresh() {
+  refresh(resetPage = false) {
     clearTimeout(this.imagePatchTimer)
     this.imagePatchTimer = null
     this.imageFailureShown = false
@@ -29,16 +30,37 @@ Page({
       query: this.data.query, category: this.data.category,
       view: this.data.favoritesOnly ? 'favorites' : 'all', sort: this.data.sort
     }, favorites)
-    this.imagePaths = Object.fromEntries(selected.map(item => [item.id, item.image]))
-    const items = selected.map(item => ({ id: item.id, title: item.title, image: images.readyPath(item.image), imageWidth: item.imageWidth, imageHeight: item.imageHeight, saved: favorites.includes(item.id), imageStatus: catalog.imageState(item).label, rowSpan: this.cardSpans?.[item.id] || Math.ceil((325 * (item.imageHeight / item.imageWidth || 1.25) + 200) / 4) }))
+    const pageCount = Math.max(1, Math.ceil(selected.length / 24))
+    const page = Math.max(1, Math.min(resetPage ? 1 : this.data.page, pageCount))
+    const visible = selected.slice((page - 1) * 24, page * 24)
+    this.imagePaths = Object.fromEntries(visible.map(item => [item.id, item.image]))
+    const items = visible.map(item => ({ id: item.id, title: item.title, tags: item.tags.slice(0, 3), image: images.readyPath(item.image), imageWidth: item.imageWidth, imageHeight: item.imageHeight, saved: favorites.includes(item.id), imageStatus: catalog.imageState(item).label, rowSpan: this.cardSpans?.[item.id] || Math.ceil((325 * (item.imageHeight / item.imageWidth || 1.25) + 270) / 4) }))
     this.layoutRevision = (this.layoutRevision || 0) + 1
     const revision = this.imageRevision = (this.imageRevision || 0) + 1
-    this.setData({ items }, () => {
+    this.setData({ items, page, pageCount, totalResults: selected.length }, () => {
       this.scheduleLayout()
       items.slice(0, 12).forEach(item => this.loadImage(item.id, revision))
       if (this.pageReady) this.observeImages()
     })
   },
+  scrollResultsToTop() {
+    if (this.data.drawerMounted) this.setData({ scrollTarget: '' }, () => this.setData({ scrollTarget: 'collectionTop' }))
+    else wx.pageScrollTo({ scrollTop: 0, duration: 0 })
+  },
+  changePage(event) {
+    const page = Math.max(1, Math.min(this.data.pageCount, this.data.page + Number(event.currentTarget.dataset.delta)))
+    if (page === this.data.page) return
+    this.setData({ page })
+    this.refresh()
+    this.scrollResultsToTop()
+  },
+  applyTag(tag) {
+    if (typeof tag !== 'string' || !tag.trim()) return
+    this.setData({ query: '#' + tag, compact: this.data.drawerMounted ? this.data.compact : true })
+    this.refresh(true)
+    this.scrollResultsToTop()
+  },
+  searchTag(event) { this.applyTag(event.currentTarget.dataset.tag) },
   onReady() { this.pageReady = true; this.observeImages() },
   observeImages() {
     if (this.imageObserver) this.imageObserver.disconnect()
@@ -98,7 +120,7 @@ Page({
     wx.setStorageSync('kapian-theme', theme)
     themes.applyTheme(theme)
   },
-  search(event) { this.setData({ query: event.detail.value }); this.refresh() },
+  search(event) { this.setData({ query: event.detail.value }); this.refresh(true) },
   searchSubmit() { this.setData({ compact: true }); wx.pageScrollTo({ scrollTop: 0, duration: 0 }) },
   toggleDrawer() { this.data.drawerMounted ? this.closeDrawer() : this.openDrawer() },
   togglePosition(rect) { return `left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px;` },
@@ -136,17 +158,18 @@ Page({
   },
   preventScroll() {},
   onUnload() { this.unloaded = true; this.drawerRun = (this.drawerRun || 0) + 1; clearTimeout(this.drawerTimer); clearTimeout(this.layoutTimer); clearTimeout(this.imagePatchTimer); this.imageRevision = (this.imageRevision || 0) + 1; if (this.imageObserver) this.imageObserver.disconnect(); this.layoutRevision = (this.layoutRevision || 0) + 1 },
-  clearSearch() { this.setData({ query: '' }); this.refresh() },
-  reset() { this.setData({ query: '', category: 'all' }); this.refresh() },
-  category(event) { this.setData({ category: event.currentTarget.dataset.value, compact: this.data.drawerMounted ? this.data.compact : true }); this.refresh(); if (!this.data.drawerMounted) wx.pageScrollTo({ scrollTop: 0, duration: 0 }) },
+  clearSearch() { this.setData({ query: '' }); this.refresh(true); this.scrollResultsToTop() },
+  reset() { this.setData({ query: '', category: 'all' }); this.refresh(true); this.scrollResultsToTop() },
+  category(event) { this.setData({ category: event.currentTarget.dataset.value, compact: this.data.drawerMounted ? this.data.compact : true }); this.refresh(true); this.scrollResultsToTop() },
   changeSort(event) {
     const sortIndex = Number(event.detail.value)
     this.setData({ sortIndex, sort: catalog.sorts[sortIndex] || 'recommended' })
-    this.refresh()
+    this.refresh(true)
+    this.scrollResultsToTop()
   },
   switchView(event) {
     this.setData({ favoritesOnly: event.currentTarget.dataset.view === 'favorites', compact: event.currentTarget.dataset.view === 'favorites', category: 'all', query: '' })
-    this.refresh()
+    this.refresh(true)
     wx.pageScrollTo({ scrollTop: 0, duration: 0 })
   },
   favorite(event) {

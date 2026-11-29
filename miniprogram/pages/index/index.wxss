@@ -31,3 +31,5 @@
 .sort{display:flex;align-items:center;gap:8rpx}.sort-chevron{width:22rpx;height:22rpx;transform:rotate(90deg)}
 .copy{display:flex;align-items:center;gap:10rpx}.copy .ui-icon{width:28rpx;height:28rpx}
 .heart{display:flex;align-items:center;justify-content:center}.heart .ui-icon{width:38rpx;height:38rpx}
+
+.pagination{display:flex;justify-content:center;align-items:center;gap:28rpx;margin:50rpx 0 24rpx;color:var(--secondary);font-size:28rpx}.pagination button{margin:0;padding:14rpx 24rpx;border:1rpx solid var(--line);border-radius:50rpx;background:var(--surface);color:var(--ink);font-size:28rpx;line-height:1.5}.pagination button[disabled]{opacity:.35}

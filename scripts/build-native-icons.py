@@ -5,7 +5,7 @@ import re
 root = Path(__file__).resolve().parents[1]
 symbols = dict(re.findall(r'<symbol id="i-([\w-]+)" viewBox="0 0 24 24">(.*?)</symbol>',
                           (root / 'dist/index.html').read_text()))
-names = ['shuffle', 'copy', 'moon', 'sun', 'info', 'search', 'close', 'grid', 'heart', 'chev']
+names = ['shuffle', 'copy', 'share', 'moon', 'sun', 'info', 'search', 'close', 'grid', 'heart', 'chev']
 for theme, color, ink, on_button in [('light', '#6e6961', '#181715', '#fff'),
                                     ('dark', '#aaa9a4', '#f5f5f5', '#111')]:
     directory = root / 'miniprogram/ui-icons' / theme
